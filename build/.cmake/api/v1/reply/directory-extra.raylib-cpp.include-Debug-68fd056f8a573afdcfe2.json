@@ -1,0 +1,92 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install"
+		],
+		"files" : 
+		[
+			"extra/raylib-cpp/include/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 55,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 11
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 1,
+			"component" : "Unspecified",
+			"destination" : "include",
+			"paths" : 
+			[
+				"extra/raylib-cpp/include/AudioDevice.hpp",
+				"extra/raylib-cpp/include/AudioStream.hpp",
+				"extra/raylib-cpp/include/AutomationEventList.hpp",
+				"extra/raylib-cpp/include/BoundingBox.hpp",
+				"extra/raylib-cpp/include/Camera2D.hpp",
+				"extra/raylib-cpp/include/Camera3D.hpp",
+				"extra/raylib-cpp/include/Color.hpp",
+				"extra/raylib-cpp/include/FileData.hpp",
+				"extra/raylib-cpp/include/FileText.hpp",
+				"extra/raylib-cpp/include/Font.hpp",
+				"extra/raylib-cpp/include/Functions.hpp",
+				"extra/raylib-cpp/include/Gamepad.hpp",
+				"extra/raylib-cpp/include/Image.hpp",
+				"extra/raylib-cpp/include/Keyboard.hpp",
+				"extra/raylib-cpp/include/Material.hpp",
+				"extra/raylib-cpp/include/Matrix.hpp",
+				"extra/raylib-cpp/include/Mesh.hpp",
+				"extra/raylib-cpp/include/MeshUnmanaged.hpp",
+				"extra/raylib-cpp/include/Model.hpp",
+				"extra/raylib-cpp/include/ModelAnimation.hpp",
+				"extra/raylib-cpp/include/Mouse.hpp",
+				"extra/raylib-cpp/include/Music.hpp",
+				"extra/raylib-cpp/include/Quaternion.hpp",
+				"extra/raylib-cpp/include/Ray.hpp",
+				"extra/raylib-cpp/include/RayCollision.hpp",
+				"extra/raylib-cpp/include/RaylibException.hpp",
+				"extra/raylib-cpp/include/raylib-cpp-utils.hpp",
+				"extra/raylib-cpp/include/raylib-cpp.hpp",
+				"extra/raylib-cpp/include/raylib.hpp",
+				"extra/raylib-cpp/include/raymath.hpp",
+				"extra/raylib-cpp/include/Rectangle.hpp",
+				"extra/raylib-cpp/include/RenderTexture.hpp",
+				"extra/raylib-cpp/include/ShaderUnmanaged.hpp",
+				"extra/raylib-cpp/include/Shader.hpp",
+				"extra/raylib-cpp/include/Sound.hpp",
+				"extra/raylib-cpp/include/Text.hpp",
+				"extra/raylib-cpp/include/Texture.hpp",
+				"extra/raylib-cpp/include/TextureUnmanaged.hpp",
+				"extra/raylib-cpp/include/Touch.hpp",
+				"extra/raylib-cpp/include/Vector2.hpp",
+				"extra/raylib-cpp/include/Vector3.hpp",
+				"extra/raylib-cpp/include/Vector4.hpp",
+				"extra/raylib-cpp/include/VrStereoConfig.hpp",
+				"extra/raylib-cpp/include/Wave.hpp",
+				"extra/raylib-cpp/include/Window.hpp"
+			],
+			"type" : "file"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "extra/raylib-cpp/include",
+		"source" : "extra/raylib-cpp/include"
+	}
+}

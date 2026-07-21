@@ -1,0 +1,23 @@
+#!/bin/bash
+
+# Script to build the currently selected project
+
+if [ ! -f ".current_project" ]; then
+    echo "Error: No project selected. Run './switch-project <project_name>' first."
+    exit 1
+fi
+
+PROJECT_NAME=$(cat .current_project)
+echo "Building project: $PROJECT_NAME"
+
+# Create build directory if it doesn't exist
+mkdir -p build
+
+# Configure CMake
+cd build
+cmake .. || exit 1
+
+# Build
+cmake --build . || exit 1
+
+echo "Build complete! Executable is in: build/$PROJECT_NAME"

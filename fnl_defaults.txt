@@ -1,0 +1,24 @@
+Class FastNoiseLite {
+    int             seed                                = 1337
+    float           mFrequency                          = 0.01
+    NoiseType       mNoiseType                          = NoiseType_OpenSimplex2
+    RotationType3D  mRotationType3D                     = RotationType3D_None
+    TransformType3D mTransformType3D                    = TransformType3D_DefaultOpenSimplex2
+
+    FractalType     mFractalType                        = FractalType_None
+    int             mOctaves                            = 3
+    float           mLacunarity                         = 2.0
+    float           mGain                               = 0.5
+    float           mWeightedStrength                   = 0.0
+    float           mPingPongStrength                   = 2.0
+
+    float           mFractalBounding                    = 1 / 1.75
+
+    CellularDistanceFuntion mCellularDistanceFuntion    = CellularDistanceFunction_EuclideanSq
+    CellularReturnType      mCellularReturnType         = CellularReturnType_Distance
+    float                   mCellularJitterModifier     = 1.0
+
+    DomainWarpType      mDomainWarpType                 = DomainWarpType_OpenSimplex2
+    WarpTransformType3D mWarpTransformType3D            = TransformType3D_DefaultOpenSimplex2
+    float               mDomainWarpAmp                  = 1.0
+}

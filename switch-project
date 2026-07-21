@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# Script to switch between projects
+
+if [ -z "$1" ]; then
+    echo "Usage: ./switch-project <project_name>"
+    echo "Available projects:"
+    ls -1 projects/
+    exit 1
+fi
+
+PROJECT_NAME="$1"
+PROJECT_DIR="projects/$PROJECT_NAME"
+
+if [ ! -d "$PROJECT_DIR" ]; then
+    echo "Error: Project '$PROJECT_NAME' does not exist in projects/"
+    exit 1
+fi
+
+echo "$PROJECT_NAME" > .current_project
+echo "Switched to project: $PROJECT_NAME"
+echo "Run './build' to build the project"
