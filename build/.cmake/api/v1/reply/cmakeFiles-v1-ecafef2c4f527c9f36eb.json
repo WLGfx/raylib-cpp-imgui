@@ -231,6 +231,9 @@
 		},
 		{
 			"path" : "extra/raylib-cpp/include/CMakeLists.txt"
+		},
+		{
+			"path" : "projects/project1/CMakeLists.txt"
 		}
 	],
 	"kind" : "cmakeFiles",

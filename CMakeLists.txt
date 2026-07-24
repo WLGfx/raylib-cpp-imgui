@@ -41,32 +41,5 @@ message(STATUS "Found imgui library: ${IMGUI_LIBRARY}")
 set(BUILD_RAYLIB_CPP_EXAMPLES OFF CACHE BOOL "" FORCE)
 add_subdirectory(extra/raylib-cpp)
 
-# rlImGui source files
-set(RLIMGUI_DIR "${CMAKE_SOURCE_DIR}/extra/rlImGui")
-set(RLIMGUI_SOURCES
-    ${RLIMGUI_DIR}/rlImGui.cpp
-)
-
-# Collect project source files
-file(GLOB PROJECT_SOURCES "${PROJECT_DIR}/*.cpp")
-
-# Create executable
-add_executable(${SELECTED_PROJECT} ${PROJECT_SOURCES} ${RLIMGUI_SOURCES})
-
-# Include directories
-target_include_directories(${SELECTED_PROJECT} PRIVATE
-    ${PROJECT_DIR}
-    ${RLIMGUI_DIR}
-)
-
-# Link libraries
-target_include_directories(${SELECTED_PROJECT} PRIVATE ${RAYLIB_INCLUDE_DIRS})
-target_link_libraries(${SELECTED_PROJECT} PRIVATE ${RAYLIB_LIBRARIES} raylib_cpp)
-
-target_include_directories(${SELECTED_PROJECT} PRIVATE ${IMGUI_INCLUDE_DIR})
-target_link_libraries(${SELECTED_PROJECT} PRIVATE ${IMGUI_LIBRARY})
-
-# Set output directory
-set_target_properties(${SELECTED_PROJECT} PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/build"
-)
+# Add the selected project subdirectory
+add_subdirectory(${PROJECT_DIR})

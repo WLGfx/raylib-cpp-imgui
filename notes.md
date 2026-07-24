@@ -82,3 +82,25 @@ Disability Forms UK
 #KnowYourRights
 #benefitappeal
 #DisabilitySupport See less
+
+
+1. Setup scene layout
+2. Setup camera
+3. Setup lighting
+4. Setup UI
+5. Setup input
+6. Setup rendering
+7. Setup physics
+8. Setup audio
+9. Setup networking
+10. Setup file I/O
+11. Setup error handling
+12. Setup logging
+13. Setup testing
+14. Setup documentation
+15. Setup deployment
+16. Setup maintenance
+17. Setup updates
+18. Setup support
+19. Setup community
+20. Setup marketing

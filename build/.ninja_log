@@ -1,12 +1,13 @@
 # ninja log v7
-1	647	1784580033724816915	CMakeFiles/project1.dir/extra/rlImGui/rlImGui.cpp.o	1bbce925daa3bace
-1	656	1784580033723420500	CMakeFiles/project1.dir/projects/project1/main.cpp.o	adaa8839f77c1072
-657	764	1784580034380654378	project1	2c30700f5fec5378
-1	625	1784582443463489919	CMakeFiles/project2.dir/projects/project2/main.cpp.o	dfe77ea41b1e0b03
-1	640	1784582443464872407	CMakeFiles/project2.dir/extra/rlImGui/rlImGui.cpp.o	243aaa614572a08d
-640	731	1784582444103453392	project2	4bd73acc92a24db5
-1	637	1784584406458393543	CMakeFiles/project1.dir/projects/project1/main.cpp.o	adaa8839f77c1072
-1	648	1784584406460188414	CMakeFiles/project1.dir/extra/rlImGui/rlImGui.cpp.o	1bbce925daa3bace
-648	738	1784584407105381213	project1	2c30700f5fec5378
-1	505	1784598996205505102	CMakeFiles/project1.dir/projects/project1/main.cpp.o	adaa8839f77c1072
-505	598	1784598996709496924	project1	2c30700f5fec5378
+3	495	1784653590202046686	projects/project1/CMakeFiles/project1.dir/inc/NMOctant.cpp.o	569e8f30ad3e8513
+2	797	1784653590201872819	projects/project1/CMakeFiles/project1.dir/inc/NMArea.cpp.o	d5741ac1e944b6a1
+2	772	1784653620979800683	projects/project1/CMakeFiles/project1.dir/main.cpp.o	7c1c6f69875e1f18
+1	560	1784604730091949583	projects/project1/CMakeFiles/project1.dir/__/__/extra/rlImGui/rlImGui.cpp.o	98f6bb78e1d5293c
+900	1114	1784635415576273663	project1	9c722c2a20ae333c
+3	543	1784654877844375189	projects/project1/CMakeFiles/project1.dir/inc/NMOctant.cpp.o	569e8f30ad3e8513
+3	748	1784654877844550653	projects/project1/CMakeFiles/project1.dir/inc/UI.cpp.o	a4851ce2d49db19f
+3	818	1784654877843746565	projects/project1/CMakeFiles/project1.dir/main.cpp.o	7c1c6f69875e1f18
+3	837	1784654877844168290	projects/project1/CMakeFiles/project1.dir/inc/NMArea.cpp.o	d5741ac1e944b6a1
+837	1089	1784654878677553856	project1	eacedde37b11c084
+2	792	1784655129587346911	projects/project1/CMakeFiles/project1.dir/main.cpp.o	7c1c6f69875e1f18
+792	1000	1784655130377014074	project1	eacedde37b11c084

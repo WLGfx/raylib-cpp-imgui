@@ -18,7 +18,8 @@
 					"build" : ".",
 					"childIndexes" : 
 					[
-						1
+						1,
+						3
 					],
 					"hasInstallRule" : true,
 					"jsonFile" : "directory-.-Debug-b23a0b23c080df4d29ba.json",
@@ -27,11 +28,7 @@
 						"string" : "3.10"
 					},
 					"projectIndex" : 0,
-					"source" : ".",
-					"targetIndexes" : 
-					[
-						0
-					]
+					"source" : "."
 				},
 				{
 					"build" : "extra/raylib-cpp",
@@ -64,6 +61,21 @@
 					"parentIndex" : 1,
 					"projectIndex" : 1,
 					"source" : "extra/raylib-cpp/include"
+				},
+				{
+					"build" : "projects/project1",
+					"jsonFile" : "directory-projects.project1-Debug-ea63b3b83a4c8b2f4483.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.10"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "projects/project1",
+					"targetIndexes" : 
+					[
+						0
+					]
 				}
 			],
 			"name" : "Debug",
@@ -76,7 +88,8 @@
 					],
 					"directoryIndexes" : 
 					[
-						0
+						0,
+						3
 					],
 					"name" : "raylib-imgui-projects",
 					"targetIndexes" : 
@@ -101,9 +114,9 @@
 			"targets" : 
 			[
 				{
-					"directoryIndex" : 0,
-					"id" : "project1::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-project1-Debug-54696ec40ebb0d981372.json",
+					"directoryIndex" : 3,
+					"id" : "project1::@b37c075bbc69008562a6",
+					"jsonFile" : "target-project1-Debug-077a97652e44d9bebd69.json",
 					"name" : "project1",
 					"projectIndex" : 0
 				}
