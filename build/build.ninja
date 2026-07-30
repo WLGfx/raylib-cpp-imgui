@@ -271,24 +271,6 @@ build projects/project1/CMakeFiles/project1.dir/main.cpp.o: CXX_COMPILER__projec
   OBJECT_FILE_DIR = projects/project1/CMakeFiles/project1.dir
   TARGET_SUPPORT_DIR = projects/project1/CMakeFiles/project1.dir
 
-build projects/project1/CMakeFiles/project1.dir/inc/NMArea.cpp.o: CXX_COMPILER__project1_unscanned_Debug /home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1/inc/NMArea.cpp || cmake_object_order_depends_target_project1
-  CONFIG = Debug
-  DEP_FILE = projects/project1/CMakeFiles/project1.dir/inc/NMArea.cpp.o.d
-  FLAGS = -g -std=gnu++17 -Wno-unused-function
-  INCLUDES = -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1 -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1/inc -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/extra/rlImGui -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/extra/raylib-cpp/include
-  OBJECT_DIR = projects/project1/CMakeFiles/project1.dir
-  OBJECT_FILE_DIR = projects/project1/CMakeFiles/project1.dir/inc
-  TARGET_SUPPORT_DIR = projects/project1/CMakeFiles/project1.dir
-
-build projects/project1/CMakeFiles/project1.dir/inc/NMOctant.cpp.o: CXX_COMPILER__project1_unscanned_Debug /home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1/inc/NMOctant.cpp || cmake_object_order_depends_target_project1
-  CONFIG = Debug
-  DEP_FILE = projects/project1/CMakeFiles/project1.dir/inc/NMOctant.cpp.o.d
-  FLAGS = -g -std=gnu++17 -Wno-unused-function
-  INCLUDES = -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1 -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1/inc -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/extra/rlImGui -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/extra/raylib-cpp/include
-  OBJECT_DIR = projects/project1/CMakeFiles/project1.dir
-  OBJECT_FILE_DIR = projects/project1/CMakeFiles/project1.dir/inc
-  TARGET_SUPPORT_DIR = projects/project1/CMakeFiles/project1.dir
-
 build projects/project1/CMakeFiles/project1.dir/inc/UI.cpp.o: CXX_COMPILER__project1_unscanned_Debug /home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1/inc/UI.cpp || cmake_object_order_depends_target_project1
   CONFIG = Debug
   DEP_FILE = projects/project1/CMakeFiles/project1.dir/inc/UI.cpp.o.d
@@ -296,6 +278,15 @@ build projects/project1/CMakeFiles/project1.dir/inc/UI.cpp.o: CXX_COMPILER__proj
   INCLUDES = -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1 -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1/inc -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/extra/rlImGui -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/extra/raylib-cpp/include
   OBJECT_DIR = projects/project1/CMakeFiles/project1.dir
   OBJECT_FILE_DIR = projects/project1/CMakeFiles/project1.dir/inc
+  TARGET_SUPPORT_DIR = projects/project1/CMakeFiles/project1.dir
+
+build projects/project1/CMakeFiles/project1.dir/inc/mapcode/NoiseMap.cpp.o: CXX_COMPILER__project1_unscanned_Debug /home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1/inc/mapcode/NoiseMap.cpp || cmake_object_order_depends_target_project1
+  CONFIG = Debug
+  DEP_FILE = projects/project1/CMakeFiles/project1.dir/inc/mapcode/NoiseMap.cpp.o.d
+  FLAGS = -g -std=gnu++17 -Wno-unused-function
+  INCLUDES = -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1 -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1/inc -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/extra/rlImGui -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/extra/raylib-cpp/include
+  OBJECT_DIR = projects/project1/CMakeFiles/project1.dir
+  OBJECT_FILE_DIR = projects/project1/CMakeFiles/project1.dir/inc/mapcode
   TARGET_SUPPORT_DIR = projects/project1/CMakeFiles/project1.dir
 
 build projects/project1/CMakeFiles/project1.dir/__/__/extra/rlImGui/rlImGui.cpp.o: CXX_COMPILER__project1_unscanned_Debug /home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/extra/rlImGui/rlImGui.cpp || cmake_object_order_depends_target_project1
@@ -315,7 +306,7 @@ build projects/project1/CMakeFiles/project1.dir/__/__/extra/rlImGui/rlImGui.cpp.
 #############################################
 # Link the executable project1
 
-build project1: CXX_EXECUTABLE_LINKER__project1_Debug projects/project1/CMakeFiles/project1.dir/main.cpp.o projects/project1/CMakeFiles/project1.dir/inc/NMArea.cpp.o projects/project1/CMakeFiles/project1.dir/inc/NMOctant.cpp.o projects/project1/CMakeFiles/project1.dir/inc/UI.cpp.o projects/project1/CMakeFiles/project1.dir/__/__/extra/rlImGui/rlImGui.cpp.o | /usr/lib/libimgui.so
+build project1: CXX_EXECUTABLE_LINKER__project1_Debug projects/project1/CMakeFiles/project1.dir/main.cpp.o projects/project1/CMakeFiles/project1.dir/inc/UI.cpp.o projects/project1/CMakeFiles/project1.dir/inc/mapcode/NoiseMap.cpp.o projects/project1/CMakeFiles/project1.dir/__/__/extra/rlImGui/rlImGui.cpp.o | /usr/lib/libimgui.so
   CONFIG = Debug
   DEP_FILE = projects/project1/CMakeFiles/project1.dir/link.d
   FLAGS = -g

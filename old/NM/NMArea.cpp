@@ -6,11 +6,50 @@
 #include <ostream>
 #include <thread>
 
+NM::Area::Area() 
+{
+    // TODO: Initialize resources
+
+    start_threads();
+}
+
+NM::Area::~Area() 
+{
+    stop_threads();
+}
+
+void NM::Area::start_threads() 
+{
+    for (int i = 0; i < thread_count; i++) 
+    {
+        std::thread *thread = new std::thread(&NM::Area::BuildCacheThreadFunction, this, i);
+        threads.push_back(thread);
+    }
+}
+
+void NM::Area::stop_threads() 
+{
+    thread_exit = true;
+    
+    for (std::thread *thread : threads) 
+    {
+        if (thread->joinable()) 
+        {
+            thread->join();
+        }
+        
+        delete thread;
+    }
+    
+    threads.clear();
+    thread_exit = false;
+}
+
 void NM::Area::BuildCache() 
 {
     if (test_mode) 
     {
-        roots.at(0)->Process();
+        roots.front()->Process();
         return;
     }
 
@@ -27,27 +66,10 @@ void NM::Area::BuildCache()
     std::cout << "Building cache... " << roots.size() << " octants" << std::endl << std::flush;
 
     octant_index = 0;
-    
-    for (std::thread *thread : threads) 
-    {
-        if (thread->joinable()) 
-        {
-            thread->join();
-        }
-
-        delete thread;
-    }
-    threads.clear();
-
-    for (int i = 0; i < thread_count; i++) 
-    {
-        std::thread *thread = new std::thread(&NM::Area::BuildCacheThreadFunction, this, i);
-        threads.push_back(thread);
-        //std::cout << "Thread " << i << " started" << std::endl;
-    }
 }
 
-void NM::Area::BuildCacheThreadFunction(NM::Area *area, int thread_index) {
+void NM::Area::BuildCacheThreadFunction(NM::Area *area, int thread_index) 
+{
     Octant *octant = nullptr;
 
     do {
@@ -89,7 +111,7 @@ NM::Octant *NM::Area::GetNextOctant()
 
     return nullptr;
 }
-
+/*
 void NM::Area::GetExtents() 
 {
     roots.clear();
@@ -103,7 +125,7 @@ void NM::Area::GetExtents()
     for (NM::Shape &shape : shapes) 
     {
         if (shape.pos.X < min_extents.X) min_extents.X = shape.pos.X;
-        if (shape.pos.Y < min_extents.Y) min_extents.Y;
+        if (shape.pos.Y < min_extents.Y) min_extents.Y = shape.pos.Y;
         if (shape.pos.Z < min_extents.Z) min_extents.Z = shape.pos.Z;
         if (shape.pos.X + shape.size.X > max_extents.X) max_extents.X = shape.pos.X + shape.size.X;
         if (shape.pos.Y + shape.size.Y > max_extents.Y) max_extents.Y = shape.pos.Y + shape.size.Y;
@@ -138,17 +160,20 @@ void NM::Area::GetExtents()
     std::cout << "Area initialized with " << roots.size() << " octants - "
               << "Min extents: " << min_extents.X << ", " << min_extents.Y << ", " << min_extents.Z
               << " - Max extents: " << max_extents.X << ", " << max_extents.Y << ", " << max_extents.Z << std::endl;
-}
+}*/
 
 uint8_t *NM::Area::GetDataPool() 
 {
     uint8_t *data;
     pool_mutex.lock();
 
-    if (pool.size() > 0) {
+    if (pool.size() > 0) 
+    {
         data = pool.back();
         pool.pop_back();
-    } else {
+    } 
+    else 
+    {
         data = new uint8_t[min_lod * min_lod * min_lod];
     }
 
@@ -163,7 +188,7 @@ void NM::Area::ReturnDataPool(uint8_t *data)
     pool_mutex.unlock();
 }
 
-bool NM::Area::GetNoisePoint(int x, int y, int z) {
+/*bool NM::Area::GetNoisePoint(int x, int y, int z) {
     bool bit = false, result = false;
     float value, xc, yc, zc;
 
@@ -181,7 +206,8 @@ bool NM::Area::GetNoisePoint(int x, int y, int z) {
 
         result = value > shape.min_range && value < shape.max_range;
 
-        if (result) {
+        if (result) 
+        {
             if (shape.block_add) bit = result;
             else bit = false;
         }
@@ -191,5 +217,6 @@ bool NM::Area::GetNoisePoint(int x, int y, int z) {
     }
     
     return bit;
-}
+}*/
+
 

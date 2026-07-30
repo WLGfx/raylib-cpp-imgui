@@ -1,15 +1,16 @@
 #include "NM.hpp"
 //#include <iostream>
 
-void NM::Octant::Init(NM::Area *_area, int _lod, int x, int y, int z) {
-    area = _area;
+void NM::Octant::Init(int _lod, int x, int y, int z) 
+{
     lod = _lod;
     pos.X = x;
     pos.Y = y;
     pos.Z = z;
 }
 
-void NM::Octant::Process(){
+/*void NM::Octant::Process()
+{
     blocks = 0;
     
     if (lod > area->min_lod) Split();
@@ -19,11 +20,15 @@ void NM::Octant::Process(){
     //    std::cout << "Processed octant at " << pos.X << ", " << pos.Y << ", " << pos.Z << " with lod " << lod << " and " << blocks << " blocks" << std::endl;
 }
 
-void NM::Octant::Split() {
+void NM::Octant::Split() 
+{
     int half_lod = lod / 2;
-    for (int z = 0; z < 2; z++) {
-        for (int y = 0; y < 2; y++) {
-            for (int x = 0; x < 2; x++) {
+    for (int z = 0; z < 2; z++) 
+    {
+        for (int y = 0; y < 2; y++) 
+        {
+            for (int x = 0; x < 2; x++) 
+            {
                 NM::Octant *octant = new NM::Octant();
                 octant->Init(area, half_lod, pos.X + x * half_lod, pos.Y + y * half_lod, pos.Z + z * half_lod);
                 octants.push_back(octant);
@@ -34,7 +39,8 @@ void NM::Octant::Split() {
 
     int empty = 0, full = 0;
 
-    for (NM::Octant *octant : octants) {
+    for (NM::Octant *octant : octants) 
+    {
         if (octant->blocks == 0) 
             empty++;
         else if (octant->blocks == octant->lod * octant->lod * octant->lod) 
@@ -43,22 +49,27 @@ void NM::Octant::Split() {
         blocks += octant->blocks;
     }
 
-    if (empty == 8) {
-        for (NM::Octant *octant : octants) {
+    if (empty == 8) 
+    {
+        for (NM::Octant *octant : octants) 
+        {
             delete octant;
         }
         octants.clear();
     }
     // NO! leave the octants intact, octant.data is null anyway
-    else if (full == 8) {
-        for (NM::Octant *octant : octants) {
+    else if (full == 8) 
+    {
+        for (NM::Octant *octant : octants) 
+        {
             delete octant;
         }
         octants.clear();
     }
-}
+}*/
 
-void NM::Octant::GenerateDataBuffer() {
+/*void NM::Octant::GenerateDataBuffer() 
+{
     blocks = 0;
 
     uint8_t *data = area->GetDataPool();
@@ -106,5 +117,6 @@ void NM::Octant::GenerateDataBuffer() {
         data = nullptr;
         blocks = loda * loda * loda;
     }
-}
+}*/
+
 

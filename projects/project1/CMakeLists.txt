@@ -2,7 +2,8 @@
 
 # Collect source files from project directory
 file(GLOB PROJECT_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
-file(GLOB INC_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/inc/*.cpp")
+file(GLOB INC_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/inc/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/inc/mapcode/*.cpp")
 
 # rlImGui source files
 set(RLIMGUI_DIR "${CMAKE_SOURCE_DIR}/extra/rlImGui")
