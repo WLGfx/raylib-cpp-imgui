@@ -106,8 +106,7 @@
 			[
 				0,
 				1,
-				2,
-				3
+				2
 			]
 		}
 	],
@@ -163,8 +162,7 @@
 			[
 				0,
 				1,
-				2,
-				3
+				2
 			]
 		}
 	],
@@ -178,16 +176,6 @@
 			],
 			"compileGroupIndex" : 0,
 			"path" : "projects/project1/main.cpp",
-			"sourceGroupIndex" : 0
-		},
-		{
-			"backtrace" : 1,
-			"backtraces" : 
-			[
-				1
-			],
-			"compileGroupIndex" : 0,
-			"path" : "projects/project1/inc/UI.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{

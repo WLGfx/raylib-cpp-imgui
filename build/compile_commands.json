@@ -7,12 +7,6 @@
 },
 {
   "directory": "/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/build",
-  "command": "/usr/bin/clang++ -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1 -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1/inc -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/extra/rlImGui -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/extra/raylib-cpp/include -g -std=gnu++17 -Wno-unused-function -o projects/project1/CMakeFiles/project1.dir/inc/UI.cpp.o -c /home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1/inc/UI.cpp",
-  "file": "/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1/inc/UI.cpp",
-  "output": "/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/build/projects/project1/CMakeFiles/project1.dir/inc/UI.cpp.o"
-},
-{
-  "directory": "/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/build",
   "command": "/usr/bin/clang++ -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1 -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1/inc -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/extra/rlImGui -I/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/extra/raylib-cpp/include -g -std=gnu++17 -Wno-unused-function -o projects/project1/CMakeFiles/project1.dir/inc/mapcode/NoiseMap.cpp.o -c /home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1/inc/mapcode/NoiseMap.cpp",
   "file": "/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/projects/project1/inc/mapcode/NoiseMap.cpp",
   "output": "/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/build/projects/project1/CMakeFiles/project1.dir/inc/mapcode/NoiseMap.cpp.o"

@@ -6,23 +6,45 @@
 #include "Image.hpp"
 #include "Texture.hpp"
 #include "Window.hpp"
+#include <mutex>
 #include <raylib.h>
+#include <thread>
 #include <vector>
 #include <raylib-cpp.hpp>
+#include <bit>
+
+struct NoiseMapChunkData
+{
+    bool full = false; // used if data is empty (full or empty)
+    std::vector<unsigned char> data; // min lod is 32 (4 bytes each)
+    int blocks() const { int count = 0; for (unsigned char i : data) count += std::__popcount(i); return count; }
+};
+
+/*struct NoiseMapChunks
+{
+    // 32x32x32 chunks
+    std::vector<NoiseMapChunkData> data;
+};*/
+
+
 
 struct NoiseMapShape 
 {
-    struct { int x, y, z; }     pos = { 0, 0, 0 },
-                                size = { 500, 300, 500};
-    struct { float min, max; }  range = { 0.1f, 0.4f };
+    struct { int x, y, z; }     pos    = { 0, 0, 0 },
+                                size   = { 500, 300, 500};
+
+    struct { float min, max; }  range  = { 0.1f, 0.4f };
+
     int                         filter = 0;
     bool                        block_add = true;
 
     struct { float x, y, z; }   offset = { 0, 0, 0 };
     FastNoiseLite               noise;
+
+    std::vector<NoiseMapChunkData> chunks;
 };
 
-struct NoiseMapOctant 
+/*struct NoiseMapOctant 
 {
     int                           lod;
     struct { int x, y, z; }       pos;
@@ -32,6 +54,12 @@ struct NoiseMapOctant
     
     NoiseMapOctant() : lod(0), pos{0,0,0}, blocks(0), data(nullptr) {}
     ~NoiseMapOctant() { if (data) delete[] data; }
+};*/
+
+struct NoiseMapChunkDirty
+{
+    int x, y, z, i;
+    NoiseMapShape *shape;
 };
 
 // doc: Have you ever considered hearing aids?
@@ -46,21 +74,44 @@ struct NoiseMapEditor
     bool run();
 
     std::vector<NoiseMapShape>  shapes;
-    std::vector<NoiseMapOctant> roots;
-    struct { int x, y, z; }     min, max;
+    //std::vector<NoiseMapOctant> roots;
 
-    void draw_ui();
+    struct { int x=0, y=0, z=0; }     min, max, chunk_size;
 
+    struct { int min = 32, max = 1024; } lod;
+
+    //std::vector<NoiseMapChunkData> chunks;
+    std::vector<NoiseMapChunkDirty> dirty_chunks;
+
+    std::mutex chunks_mutex;
+    std::vector<std::thread> threads;
+    std::vector<NoiseMapChunkDirty> thread_chunks_debug; // which coords the thread is currently at
+    int thread_count = 16;
+    
     void update_cache();
-
+    
+    void thread_process_chunks(int index);
+    
+    void start_threads();
+    void stop_threads();
+    void _process_chunk(NoiseMapChunkDirty &chunk);
+    
     // UI Controls and such
+    
+    void draw_ui();
+    void draw_ui_main();
+    void draw_ui_shapes();
+
+    void draw_ui_noise(bool update);
+    void draw_ui_preview(bool update);
+    void draw_ui_cache();
 
     struct 
     {
         RWindow        window;
         raylib::Camera camera = 
         { {
-            {0, 200, -250}, 
+            {0, 400, -600}, 
             {0, 0, 0}, 
             {0, 1, 0},
             45,
@@ -71,7 +122,7 @@ struct NoiseMapEditor
         int     fps = 60;
         int     shape_index = -1;
         bool    view_debug = true;
-        bool    view_noise = false;
+        bool    view_noise = true;
         bool    view_range = false;
         bool    view_update = true;
 
