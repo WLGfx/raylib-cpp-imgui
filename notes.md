@@ -104,3 +104,11 @@ Disability Forms UK
 18. Setup support
 19. Setup community
 20. Setup marketing
+
+All of the above is useless now as I've moved on.
+
+Anyway...
+
+1. Camera controls (so much needed)
+2. Mesh generation (maybe per chunk by lod/detai)
+3. Zoom control

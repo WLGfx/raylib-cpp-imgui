@@ -1,10 +1,11 @@
 # ninja log v7
-2	665	1785682034968621832	projects/project1/CMakeFiles/project1.dir/__/__/extra/rlImGui/rlImGui.cpp.o	98f6bb78e1d5293c
-1	714	1785682034966821151	projects/project1/CMakeFiles/project1.dir/main.cpp.o	7c1c6f69875e1f18
-2	725	1785682545590515578	projects/project1/CMakeFiles/project1.dir/main.cpp.o	7c1c6f69875e1f18
-2	1040	1785682564865514035	projects/project1/CMakeFiles/project1.dir/inc/mapcode/NoiseMap.cpp.o	7db0b26e422b10c2
-1040	1160	1785682565903513931	project1	8636da698c60685b
-2	1040	1785682642564024307	projects/project1/CMakeFiles/project1.dir/inc/mapcode/NoiseMap.cpp.o	7db0b26e422b10c2
-1040	1148	1785682643601419398	project1	8636da698c60685b
-2	1041	1785682838096136043	projects/project1/CMakeFiles/project1.dir/inc/mapcode/NoiseMap.cpp.o	7db0b26e422b10c2
-1041	1153	1785682839134749639	project1	8636da698c60685b
+2	711	1785956573905521837	projects/project1/CMakeFiles/project1.dir/__/__/extra/rlImGui/rlImGui.cpp.o	98f6bb78e1d5293c
+1	736	1785956573903457521	projects/project1/CMakeFiles/project1.dir/main.cpp.o	7c1c6f69875e1f18
+2	1094	1785956573904457522	projects/project1/CMakeFiles/project1.dir/inc/mapcode/NoiseMap.cpp.o	7db0b26e422b10c2
+1094	1218	1785956574996457591	project1	8636da698c60685b
+1	642	1785957359225507319	projects/project1/CMakeFiles/project1.dir/main.cpp.o	7c1c6f69875e1f18
+2	961	1785957404030510160	projects/project1/CMakeFiles/project1.dir/inc/mapcode/NoiseMap.cpp.o	7db0b26e422b10c2
+961	1080	1785957404989510221	project1	8636da698c60685b
+2	653	1785957852775538615	projects/project1/CMakeFiles/project1.dir/main.cpp.o	7c1c6f69875e1f18
+2	934	1785957852776852262	projects/project1/CMakeFiles/project1.dir/inc/mapcode/NoiseMap.cpp.o	7db0b26e422b10c2
+934	1051	1785957853707538674	project1	8636da698c60685b

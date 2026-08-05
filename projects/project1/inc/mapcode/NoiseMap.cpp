@@ -1,14 +1,10 @@
 #include "NoiseMap.hpp"
 
-#include "Image.hpp"
-#include "Texture.hpp"
-#include "rlImGui.h"
-#include <algorithm>
 #include <imgui.h>
-#include <raylib.h>
 #include <thread>
+#include "rlImGui.h"
 
-void NoiseMapEditor::start_threads()
+void NoiseMapEditor::start_threads_generate_cache()
 {
     if (shapes.empty()) return;
 
@@ -54,6 +50,8 @@ void NoiseMapEditor::thread_process_chunks(int index)
             chunks_mutex.unlock();
 
             _process_chunk(thread_chunks_debug[index]);
+
+            // TODO process the face cache for the chunk
         }
         else 
         {
@@ -231,8 +229,8 @@ bool NoiseMapEditor::run() {
             {
                 Vector3 pos = {(float)shape.pos.x, (float)shape.pos.y, (float)shape.pos.z};
                 Vector3 size = {(float)shape.size.x, (float)shape.size.y, (float)shape.size.z};
-                ::DrawCubeV(pos, size, {0, 200, 0, 16});
                 ::DrawCubeWiresV(pos, size, GREEN);
+                ::DrawCubeV(pos, size, {0, 200, 0, 16});
             }
         }
 
@@ -252,9 +250,19 @@ void NoiseMapEditor::draw_ui_main()
     ImGui::Begin("Noise Map Editor");
 
     ImGui::DragFloat("Zoom", &ui.zoom, 0.1f, 0.5f, 3.0f);
+
     ImGui::Text("FPS: %d", GetFPS());
     if (ImGui::DragInt("FPS Cap", &ui.fps, 1, 0, 120)) 
         SetTargetFPS(ui.fps);
+
+    if (ImGui::DragInt("Camera", &ui.camera_distance))
+    {
+        // move camera using target and sitance
+        raylib::Camera3D *cam = &ui.camera;
+        Vector3 cam_normal = Vector3Normalize(Vector3Subtract(cam->position, cam->target)); // TODO: wrong direction?
+        Vector3 new_dist = Vector3Scale(cam_normal, ui.camera_distance);
+        cam->position = Vector3Add(cam->target, new_dist);
+    }
 
     ImGui::End();
 }
@@ -280,6 +288,10 @@ void NoiseMapEditor::draw_ui_shapes()
     bool update = 0;
     if (shapes.size())
     {
+        if (ImGui::Button("Load shapes")) {}
+        ImGui::SameLine();
+        if (ImGui::Button("Save shapes")) {}
+        
         ImGui::SliderInt("index", &ui.shape_index, 0, shapes.size() - 1);
         ImGui::DragInt3("pos", &shapes[ui.shape_index].pos.x, 8, -10000, 10000);
         ImGui::DragInt3("size", &shapes[ui.shape_index].size.x, 8, -10000, 10000);
@@ -289,6 +301,15 @@ void NoiseMapEditor::draw_ui_shapes()
         
         ImGui::SameLine();
         ImGui::Checkbox("debug", &ui.view_debug);
+
+        int chunk_count = (int)shapes[ui.shape_index].chunks.size();
+        int chunk_empty = shapes[ui.shape_index].empty;
+        int chunk_full = shapes[ui.shape_index].full;
+        int chunk_used = chunk_count - chunk_empty - chunk_used;
+        ImGui::Text("Blocks: %d", shapes[ui.shape_index].blocks);
+        ImGui::Text("Empty: %d", chunk_empty);
+        ImGui::Text("Full: %d", chunk_full);
+        ImGui::Text("Chunks: %d", chunk_used);
 
         ImGui::End();
         draw_ui_noise(update);
@@ -387,7 +408,7 @@ void NoiseMapEditor::draw_ui_preview(bool update)
                         shapes[ui.shape_index].offset.z);
 
                     v = (v + 1.0f) * 0.5f; // Normalize to 0-1
-                    v = std::clamp(v, 0.0f, 1.0f);
+                    v = Clamp(v, 0.0f, 1.0f);
 
                     if (ui.view_range)
                     {
@@ -435,8 +456,9 @@ void NoiseMapEditor::draw_ui_cache()
     ImGui::SameLine();
     if (ImGui::Button("Generate"))
     {
-        start_threads();
+        start_threads_generate_cache();
     }
+    ImGui::SliderInt("threads", &thread_count, 1, thread_count_max);
 
     ImGui::Text("Dirty chunks: %d", (int)dirty_chunks.size());
     ImGui::Text("min: %d,%d,%d", min.x, min.y, min.z);
@@ -446,14 +468,26 @@ void NoiseMapEditor::draw_ui_cache()
     ImGui::Text("Total chunk: %d", chunk_size.x * chunk_size.y * chunk_size.z);
     ImGui::Text("Mb: %d", (chunk_size.x * chunk_size.y * chunk_size.z * lod.min * lod.min * lod.min / 8) / 1024 / 1024);
 
-    ImGui::End();
-
     // here check for all threads finished and clean up
 
     if (threads.size() && dirty_chunks.empty())
     {
         stop_threads();
+
+        NoiseMapShape &shape = shapes[ui.shape_index];
+        shape.blocks = 0;
+        for (NoiseMapChunkData &chunk : shape.chunks)
+        {
+            shape.blocks += chunk.blocks();
+            if (chunk.data.empty())
+            {
+                shape.empty += !chunk.full ? 1 : 0;
+                shape.full += chunk.full ? 1 : 0;
+            }
+        }
     }
+
+    ImGui::End();
 }
 
 void NoiseMapEditor::draw_ui() 

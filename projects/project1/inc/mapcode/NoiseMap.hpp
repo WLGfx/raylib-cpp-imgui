@@ -7,26 +7,21 @@
 #include "Texture.hpp"
 #include "Window.hpp"
 #include <mutex>
-#include <raylib.h>
+//#include <raylib.h>
 #include <thread>
 #include <vector>
-#include <raylib-cpp.hpp>
-#include <bit>
+//#include <bit>
 
 struct NoiseMapChunkData
 {
     bool full = false; // used if data is empty (full or empty)
-    std::vector<unsigned char> data; // min lod is 32 (4 bytes each)
+    std::vector<unsigned char> data; // min lod is 8 (1 byte)
+
+    // 7   6   5   4   3   2   1   0
+    //         -Z  Z+  -Y  Y+  -X  X+ (6 bits used for now)
+    std::vector<unsigned char> faces;
     int blocks() const { int count = 0; for (unsigned char i : data) count += std::__popcount(i); return count; }
 };
-
-/*struct NoiseMapChunks
-{
-    // 32x32x32 chunks
-    std::vector<NoiseMapChunkData> data;
-};*/
-
-
 
 struct NoiseMapShape 
 {
@@ -42,6 +37,7 @@ struct NoiseMapShape
     FastNoiseLite               noise;
 
     std::vector<NoiseMapChunkData> chunks;
+    int                         blocks, empty, full;
 };
 
 /*struct NoiseMapOctant 
@@ -87,12 +83,13 @@ struct NoiseMapEditor
     std::vector<std::thread> threads;
     std::vector<NoiseMapChunkDirty> thread_chunks_debug; // which coords the thread is currently at
     int thread_count = 16;
+    int thread_count_max = 16; // TODO: get max thread count available
     
     void update_cache();
     
     void thread_process_chunks(int index);
     
-    void start_threads();
+    void start_threads_generate_cache();
     void stop_threads();
     void _process_chunk(NoiseMapChunkDirty &chunk);
     
@@ -109,7 +106,7 @@ struct NoiseMapEditor
     struct 
     {
         RWindow        window;
-        raylib::Camera camera = 
+        raylib::Camera3D camera = 
         { {
             {0, 400, -600}, 
             {0, 0, 0}, 
@@ -125,6 +122,8 @@ struct NoiseMapEditor
         bool    view_noise = true;
         bool    view_range = false;
         bool    view_update = true;
+
+        int     camera_distance = 600;
 
         RImage   image;
         RTexture texture;

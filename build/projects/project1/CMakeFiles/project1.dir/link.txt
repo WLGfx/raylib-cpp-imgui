@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/project1.dir/link.d CMakeFiles/project1.dir/main.cpp.o CMakeFiles/project1.dir/inc/mapcode/NoiseMap.cpp.o CMakeFiles/project1.dir/__/__/extra/rlImGui/rlImGui.cpp.o -o ../../project1  -lraylib /usr/lib/libimgui.so
