@@ -1,5 +1,6 @@
 # ninja log v7
-2	711	1785956573905521837	projects/project1/CMakeFiles/project1.dir/__/__/extra/rlImGui/rlImGui.cpp.o	98f6bb78e1d5293c
-2	675	1786183104013740078	projects/project1/CMakeFiles/project1.dir/main.cpp.o	7c1c6f69875e1f18
-3	975	1786183104014740206	projects/project1/CMakeFiles/project1.dir/inc/mapcode/NoiseMap.cpp.o	7db0b26e422b10c2
-975	1119	1786183104985864663	project1	8636da698c60685b
+1	677	1786270406604160080	projects/project2/CMakeFiles/project2.dir/__/__/extra/rlImGui/rlImGui.cpp.o	e95e546784ad431a
+1	695	1786270406603199307	projects/project2/CMakeFiles/project2.dir/main.cpp.o	82d7c67b0901af31
+695	790	1786270407298340067	project2	2b3c602d0dc7f8b
+2	668	1786272315498223792	projects/project2/CMakeFiles/project2.dir/main.cpp.o	82d7c67b0901af31
+668	775	1786272316164223801	project2	2b3c602d0dc7f8b

@@ -45,7 +45,7 @@ endif()
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for each subdirectory.
   include("/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/build/extra/raylib-cpp/cmake_install.cmake")
-  include("/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/build/projects/project1/cmake_install.cmake")
+  include("/home/wlgfx/MEGA/WLGfx-2026/vs/raylib-cpp-imgui/build/projects/project2/cmake_install.cmake")
 
 endif()
 

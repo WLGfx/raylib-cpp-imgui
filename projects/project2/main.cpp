@@ -14,11 +14,14 @@ int main() {
         window.ClearBackground(RAYWHITE);
         
         rlImGuiBegin();
+
         ImGui::Begin("Hello World");
         ImGui::Text("This is a test window");
         ImGui::Text("from project 2");
-        
         ImGui::End();
+        
+        ImGui::ShowFontSelector("FONT");
+        
         rlImGuiEnd();
         
         window.EndDrawing();
