@@ -4,8 +4,31 @@
 #include <thread>
 #include "rlImGui.h"
 
-void NoiseMapEditor::start_threads_generate_cache()
-{
+void NoiseMapEditor::thread_manager() {
+    if (thread_status == 0) return;
+
+    if (threads.size() && dirty_chunks.empty())
+    {
+        stop_threads();
+
+        NoiseMapShape &shape = shapes[ui.shape_index];
+        shape.blocks = 0;
+        for (NoiseMapChunkData &chunk : shape.chunks)
+        {
+            shape.blocks += chunk.blocks();
+            if (chunk.data.empty())
+            {
+                shape.empty += !chunk.full ? 1 : 0;
+                shape.full += chunk.full ? 1 : 0;
+            }
+        }
+    }
+
+    thread_status = 0;
+}
+void NoiseMapEditor::start_threads_generate_cache() {
+    if (thread_status != 0) return;
+
     if (shapes.empty()) return;
 
     stop_threads();
@@ -13,12 +36,12 @@ void NoiseMapEditor::start_threads_generate_cache()
     for (int i = 0; i < thread_count; i++) 
     {
         thread_chunks_debug.push_back({0, 0, 0});
-        threads.emplace_back(&NoiseMapEditor::thread_process_chunks, this, i);
+        threads.emplace_back(&NoiseMapEditor::thread_process_dirty_chunks, this, i);
     }
-}
 
-void NoiseMapEditor::stop_threads()
-{
+    thread_status = 1; // busy stage 1
+}
+void NoiseMapEditor::stop_threads() {
     if (threads.size()) 
     {
         for (std::thread &thread : threads) 
@@ -29,10 +52,10 @@ void NoiseMapEditor::stop_threads()
 
     threads.clear();
     thread_chunks_debug.clear();
-}
 
-void NoiseMapEditor::thread_process_chunks(int index)
-{
+    thread_status = 0; // back to idle
+}
+void NoiseMapEditor::thread_process_dirty_chunks(int index) {
     bool busy = true;
 
     do {
@@ -62,9 +85,7 @@ void NoiseMapEditor::thread_process_chunks(int index)
         }
     } while (busy);
 }
-
-void NoiseMapEditor::_process_chunk(NoiseMapChunkDirty &chunk)
-{
+void NoiseMapEditor::_process_chunk(NoiseMapChunkDirty &chunk) {
     NoiseMapChunkData *map_chunk = &chunk.shape->chunks[chunk.i];
     std::vector<unsigned char> &data = map_chunk->data;
     data.resize((lod.min * lod.min * lod.min) >> 3);
@@ -116,9 +137,7 @@ void NoiseMapEditor::_process_chunk(NoiseMapChunkDirty &chunk)
         map_chunk->full = true;
     }
 }
-
-void NoiseMapEditor::update_cache()
-{
+void NoiseMapEditor::update_cache() {
     if (shapes.empty()) return;
 
     // Calculate min and max coordinates from all shapes
@@ -178,9 +197,7 @@ void NoiseMapEditor::update_cache()
 
     //start_threads();
 }
-
-NoiseMapEditor::NoiseMapEditor()
-{
+NoiseMapEditor::NoiseMapEditor() {
     ui.window.Init(1280,800,"NoiseMap Editor");
     ui.window.SetTargetFPS(ui.fps);
     ui.window.SetState(FLAG_WINDOW_RESIZABLE | FLAG_WINDOW_MAXIMIZED | FLAG_MSAA_4X_HINT);
@@ -190,17 +207,14 @@ NoiseMapEditor::NoiseMapEditor()
     ui.image = RImage::Cellular(256, 256, 8);
     ui.texture = RTexture(ui.image);
 }
-
-NoiseMapEditor::~NoiseMapEditor()
-{
+NoiseMapEditor::~NoiseMapEditor() {
     ui.texture.Unload();
     ui.image.Unload();
 
     rlImGuiShutdown();
     ui.window.Close();
 }
-
-bool NoiseMapEditor::run() {
+bool NoiseMapEditor::run()  {
     bool exit = ui.window.ShouldClose();
 
     if (!exit)
@@ -240,13 +254,13 @@ bool NoiseMapEditor::run() {
         draw_ui();
         
         ui.window.EndDrawing();
+
+        thread_manager(); // handle background tasks
     }
     
     return exit;
 }
-
-void NoiseMapEditor::draw_ui_main()
-{
+void NoiseMapEditor::draw_ui_main() {
     ImGui::Begin("Noise Map Editor");
 
     ImGui::DragFloat("Zoom", &ui.zoom, 0.1f, 0.5f, 3.0f);
@@ -266,9 +280,7 @@ void NoiseMapEditor::draw_ui_main()
 
     ImGui::End();
 }
-
-void NoiseMapEditor::draw_ui_shapes()
-{
+void NoiseMapEditor::draw_ui_shapes() {
     ImGui::Begin("Map shapes");
 
     if (ImGui::Button(" + ")) 
@@ -318,9 +330,7 @@ void NoiseMapEditor::draw_ui_shapes()
         ImGui::End();
     }
 }
-
-void NoiseMapEditor::draw_ui_noise(bool update)
-{
+void NoiseMapEditor::draw_ui_noise(bool update) {
     ImGui::Begin("Noise Settings");
     
     update |= ImGui::DragInt("Seed", &shapes[ui.shape_index].noise.mSeed, 1, 0, 10000);
@@ -386,9 +396,7 @@ void NoiseMapEditor::draw_ui_noise(bool update)
 
     draw_ui_preview(update);
 }
-
-void NoiseMapEditor::draw_ui_preview(bool update)
-{
+void NoiseMapEditor::draw_ui_preview(bool update) {
     if (update) ui.view_update = true;
     
     if (ui.view_noise)
@@ -441,9 +449,7 @@ void NoiseMapEditor::draw_ui_preview(bool update)
         ImGui::End();
     }
 }
-
-void NoiseMapEditor::draw_ui_cache()
-{
+void NoiseMapEditor::draw_ui_cache() {
     ImGui::Begin("Cache");
 
     ImGui::Text("Bytes: %d", lod.min * lod.min * lod.min / 8);
@@ -469,8 +475,9 @@ void NoiseMapEditor::draw_ui_cache()
     ImGui::Text("Mb: %d", (chunk_size.x * chunk_size.y * chunk_size.z * lod.min * lod.min * lod.min / 8) / 1024 / 1024);
 
     // here check for all threads finished and clean up
+    // TODO: going in a function of its own
 
-    if (threads.size() && dirty_chunks.empty())
+    /*if (threads.size() && dirty_chunks.empty())
     {
         stop_threads();
 
@@ -485,13 +492,11 @@ void NoiseMapEditor::draw_ui_cache()
                 shape.full += chunk.full ? 1 : 0;
             }
         }
-    }
+    }*/
 
     ImGui::End();
 }
-
-void NoiseMapEditor::draw_ui() 
-{
+void NoiseMapEditor::draw_ui()  {
     rlImGuiBegin();
     ImGui::PushFont(NULL, ImGui::GetStyle().FontSizeBase * ui.zoom);
 

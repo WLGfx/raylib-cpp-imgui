@@ -112,3 +112,9 @@ Anyway...
 1. Camera controls (so much needed)
 2. Mesh generation (maybe per chunk by lod/detai)
 3. Zoom control
+
+I'm now thinking of generating two noise maps, an add and a sub maps.
+The reason behind it is not using curves, I can turn this into a fast
+local world space generator. At the moment I still have 2 bits left
+on the face generation.
+

@@ -19,7 +19,8 @@ struct NoiseMapChunkData
 
     // 7   6   5   4   3   2   1   0
     //         -Z  Z+  -Y  Y+  -X  X+ (6 bits used for now)
-    std::vector<unsigned char> faces;
+    std::vector<unsigned char> face_cache;
+    
     int blocks() const { int count = 0; for (unsigned char i : data) count += std::__popcount(i); return count; }
 };
 
@@ -83,12 +84,13 @@ struct NoiseMapEditor
     std::vector<std::thread> threads;
     std::vector<NoiseMapChunkDirty> thread_chunks_debug; // which coords the thread is currently at
     int thread_count = 16;
-    int thread_count_max = 16; // TODO: get max thread count available
+    int thread_count_max = 32; // TODO: get max thread count available
+    int thread_status = 0;
     
+    void thread_manager();
     void update_cache();
     
-    void thread_process_chunks(int index);
-    
+    void thread_process_dirty_chunks(int index);
     void start_threads_generate_cache();
     void stop_threads();
     void _process_chunk(NoiseMapChunkDirty &chunk);
