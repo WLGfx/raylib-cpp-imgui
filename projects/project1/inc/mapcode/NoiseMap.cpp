@@ -200,7 +200,7 @@ void NoiseMapEditor::update_cache() {
 NoiseMapEditor::NoiseMapEditor() {
     ui.window.Init(1280,800,"NoiseMap Editor");
     ui.window.SetTargetFPS(ui.fps);
-    ui.window.SetState(FLAG_WINDOW_RESIZABLE | FLAG_WINDOW_MAXIMIZED | FLAG_MSAA_4X_HINT);
+    ui.window.SetState(FLAG_WINDOW_RESIZABLE | FLAG_WINDOW_MAXIMIZED | FLAG_MSAA_4X_HINT | FLAG_WINDOW_HIGHDPI);
     
     rlImGuiSetup(true);
 
@@ -222,6 +222,8 @@ bool NoiseMapEditor::run()  {
         ui.window.BeginDrawing();
         ui.window.ClearBackground(DARKBROWN);
 
+        
+
         ui.camera.BeginMode();
 
         ::DrawGrid(8, 64);
@@ -233,7 +235,7 @@ bool NoiseMapEditor::run()  {
         ::DrawLine3D({0, 0.04, 0}, {1000, 0, 0}, { 200, 100, 0, 255 });
         ::DrawLine3D({0, 0.04, 0}, {0, 1000, 0}, GREEN);
         ::DrawLine3D({0, 0, 0.04}, {0, 0, 1000}, { 0, 150, 200, 255 });
-        
+
         ::DrawLine3D({64, 0, 0}, {0, 64, 0}, WHITE);
         ::DrawLine3D({0, 0, 64}, {0, 64, 0}, WHITE);
 
@@ -248,11 +250,12 @@ bool NoiseMapEditor::run()  {
             }
         }
 
-        ui.camera.EndMode();
         ui.camera.Update(CAMERA_ORBITAL);
-        
+        ui.camera.EndMode();
+
+        // Draw ImGui first to test render state
         draw_ui();
-        
+
         ui.window.EndDrawing();
 
         thread_manager(); // handle background tasks
@@ -498,13 +501,13 @@ void NoiseMapEditor::draw_ui_cache() {
 }
 void NoiseMapEditor::draw_ui()  {
     rlImGuiBegin();
-    ImGui::PushFont(NULL, ImGui::GetStyle().FontSizeBase * ui.zoom);
+    //ImGui::PushFont(NULL, ImGui::GetStyle().FontSizeBase * ui.zoom);
 
     draw_ui_main();
     draw_ui_shapes();
     draw_ui_cache();
     
-    ImGui::PopFont();
+    //ImGui::PopFont();
     ImGui::ShowDemoWindow();
     rlImGuiEnd();
 }

@@ -1,6 +1,6 @@
 # ninja log v7
-1	677	1786270406604160080	projects/project2/CMakeFiles/project2.dir/__/__/extra/rlImGui/rlImGui.cpp.o	e95e546784ad431a
-1	695	1786270406603199307	projects/project2/CMakeFiles/project2.dir/main.cpp.o	82d7c67b0901af31
-695	790	1786270407298340067	project2	2b3c602d0dc7f8b
-2	668	1786272315498223792	projects/project2/CMakeFiles/project2.dir/main.cpp.o	82d7c67b0901af31
-668	775	1786272316164223801	project2	2b3c602d0dc7f8b
+1	578	1787863598519136157	projects/project2/CMakeFiles/project2.dir/main.cpp.o	82d7c67b0901af31
+1	589	1787863598520533871	projects/project2/CMakeFiles/project2.dir/__/__/extra/rlImGui/rlImGui.cpp.o	e95e546784ad431a
+590	670	1787863599108120754	project2	2b3c602d0dc7f8b
+1	562	1787863624238466588	projects/project2/CMakeFiles/project2.dir/main.cpp.o	82d7c67b0901af31
+563	652	1787863624800452024	project2	2b3c602d0dc7f8b

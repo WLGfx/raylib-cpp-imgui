@@ -2,16 +2,17 @@
 #include "rlImGui.h"
 
 #include <raylib-cpp.hpp>
+#include <raylib.h>
 
 int main() {
-    raylib::Window window(800, 600, "Raylib + ImGui Project");
+    raylib::Window window(1280, 720, "Raylib + ImGui Project");
     window.SetTargetFPS(60);
 
     rlImGuiSetup(true);
     
     while (!window.ShouldClose()) {
         window.BeginDrawing();
-        window.ClearBackground(RAYWHITE);
+        window.ClearBackground(DARKBROWN);
         
         rlImGuiBegin();
 
@@ -20,7 +21,7 @@ int main() {
         ImGui::Text("from project 2");
         ImGui::End();
         
-        ImGui::ShowFontSelector("FONT");
+        //ImGui::ShowFontSelector("FONT");
         
         rlImGuiEnd();
         
