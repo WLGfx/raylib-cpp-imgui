@@ -1,7 +1,7 @@
 # Project 2 CMakeLists.txt
 
 # Collect source files
-file(GLOB PROJECT_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
+file(GLOB PROJECT_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/inc/*.cpp")
 
 # rlImGui source files
 set(RLIMGUI_DIR "${CMAKE_SOURCE_DIR}/extra/rlImGui")
@@ -15,6 +15,7 @@ add_executable(project2 ${PROJECT_SOURCES} ${RLIMGUI_SOURCES})
 # Include directories
 target_include_directories(project2 PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/inc
     ${RLIMGUI_DIR}
 )
 
