@@ -4,8 +4,8 @@
 #include "FastNoiseLite.h"
 #include <cstdint>
 #include <fstream>
-#include <raylib.h>
 #include <vector>
+#include <raylib.h>
 
 namespace WL {
 
@@ -14,6 +14,21 @@ namespace WL {
 
     void write_f32(std::ofstream &file, float value);
     float read_f32(std::ifstream &file);
+
+struct RLGame {
+    RLGame();
+    ~RLGame();
+
+    bool run();
+
+    Camera3D camera = {
+            {0, 400, -600}, 
+            {0, 0, 0}, 
+            {0, 1, 0},
+            45,
+            CAMERA_PERSPECTIVE
+    };
+};
 
 struct OctNode {
     uint16_t lod;

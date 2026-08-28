@@ -1,4 +1,5 @@
 #include "map.hpp"
+#include "rlImGui.h"
 
 namespace WL {
 
@@ -29,6 +30,40 @@ void Map::write_noise_to_file(FastNoiseLite *noise, const char *filename) {
     }
     
     //write_i32(file, noise->GetNoise(0, 0));
+}
+
+RLGame::RLGame() {
+    //window.Init(1280, 720, "Raylib + ImGui Project");
+    //window.SetTargetFPS(60);
+    //window.SetState(FLAG_WINDOW_RESIZABLE | FLAG_WINDOW_MAXIMIZED);
+
+    InitWindow(1280, 720, "Raylib + ImGui Project");
+    SetTargetFPS(60);
+    SetWindowState(FLAG_WINDOW_RESIZABLE | FLAG_WINDOW_MAXIMIZED);
+
+    rlImGuiSetup(true);
+
+    // other stuff to initialise goes here...
+}
+
+RLGame::~RLGame() {
+    // unload other stuff here
+
+    rlImGuiShutdown();
+    CloseWindow();
+}
+
+bool RLGame::run() {
+    bool exit = WindowShouldClose();
+
+    if (!exit) {
+        BeginDrawing();
+        ClearBackground(DARKBROWN);
+
+        EndDrawing();
+    }
+
+    return exit;
 }
 
 } // namespace
