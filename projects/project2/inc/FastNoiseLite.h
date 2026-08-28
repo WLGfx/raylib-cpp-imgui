@@ -393,6 +393,8 @@ public:
         }
     }
 
+// TODO maybe keep these as private
+
 //private:
     template <typename T>
     struct Arguments_must_be_floating_point_values;
