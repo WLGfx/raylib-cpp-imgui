@@ -3,7 +3,7 @@
 int main() {
     WL::RLGame game;
 
-    while (!game.run());
+    while (!game.run()) {}
 
     return 0;
 }

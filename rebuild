@@ -10,15 +10,36 @@ fi
 PROJECT_NAME=$(cat .current_project)
 echo "Rebuilding project: $PROJECT_NAME"
 
+# Parse command-line arguments
+CMAKE_ARGS=""
+BUILD_ARGS=""
+
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -O[0-3sg])
+            CMAKE_ARGS="$CMAKE_ARGS -DCMAKE_CXX_FLAGS=\"$1\" -DCMAKE_C_FLAGS=\"$1\""
+            shift
+            ;;
+        -j*)
+            BUILD_ARGS="$BUILD_ARGS $1"
+            shift
+            ;;
+        *)
+            echo "Warning: Unknown argument $1"
+            shift
+            ;;
+    esac
+done
+
 # Clean build directory
 rm -rf build
 mkdir -p build
 
 # Configure CMake
 cd build
-cmake .. || exit 1
+eval cmake .. $CMAKE_ARGS || exit 1
 
 # Build
-cmake --build . || exit 1
+cmake --build . $BUILD_ARGS || exit 1
 
 echo "Build complete! Executable is in: build/$PROJECT_NAME"
