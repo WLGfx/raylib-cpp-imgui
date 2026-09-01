@@ -1,38 +1,33 @@
 #include "map.hpp"
 #include "rlImGui.h"
 #include <imgui.h>
+#include <iostream>
+#include <raylib.h>
+#include <thread>
 
 namespace WL {
 
-void RLGame::write_maps_to_file(const char *filename) {
+void RLGame::write_maps_to_file(const char *filename) 
+{
     std::ofstream file(filename, std::ios::binary);
-    if (!file) {
-        return;
-    }
-    try {
+    if (!file) return;
+
+    try 
+    {
         int map_count = maps.size();
         write_i32(file, map_count);
 
-        for (int map = 0; map < map_count; map++) {
+        for (int map = 0; map < map_count; map++) 
+        {
             _write_noise_to_file(file, maps[map].noise[0]);
             _write_noise_to_file(file, maps[map].noise[1]);
             _write_map_details(file, map);
-            write_f32(file, maps[map].noise_offset[0].x);
-            write_f32(file, maps[map].noise_offset[0].y);
-            write_f32(file, maps[map].noise_offset[0].z);
-            write_f32(file, maps[map].noise_offset[1].x);
-            write_f32(file, maps[map].noise_offset[1].y);
-            write_f32(file, maps[map].noise_offset[1].z);
-            write_f32(file, maps[map].noise_range[0].min);
-            write_f32(file, maps[map].noise_range[0].max);
-            write_f32(file, maps[map].noise_range[1].min);
-            write_f32(file, maps[map].noise_range[1].max);
-            write_string(file, maps[map].name);
         }
 
         file.close();
     }
-    catch (const std::exception& e) {
+    catch (const std::exception& e) 
+    {
         file.close();
         return;
     }
@@ -60,38 +55,39 @@ void RLGame::_write_noise_to_file(std::ofstream &file, const FastNoiseLite &nois
 }
 
 void RLGame::_write_map_details(std::ofstream &file, int map_index) {
+    write_f32(file, maps[map_index].noise_offset[0].x);
+    write_f32(file, maps[map_index].noise_offset[0].y);
+    write_f32(file, maps[map_index].noise_offset[0].z);
+    write_f32(file, maps[map_index].noise_offset[1].x);
+    write_f32(file, maps[map_index].noise_offset[1].y);
+    write_f32(file, maps[map_index].noise_offset[1].z);
+    write_f32(file, maps[map_index].noise_range[0].min);
+    write_f32(file, maps[map_index].noise_range[0].max);
+    write_f32(file, maps[map_index].noise_range[1].min);
+    write_f32(file, maps[map_index].noise_range[1].max);
+    write_string(file, maps[map_index].name);
 }
 
 void RLGame::read_file_to_maps(const char *filename) {
     std::ifstream file(filename, std::ios::binary);
-    if (!file) {
-        return;
-    }
-    try {
+    if (!file) return;
+    
+    try 
+    {
         int map_count = read_i32(file);
         maps.resize(map_count);
-        for (int map = 0; map < map_count; map++) {
+        for (int map = 0; map < map_count; map++) 
+        {
             _read_noise_from_file(file, maps[map].noise[0]); // add blocks
             _read_noise_from_file(file, maps[map].noise[1]); // remove blocks
             _read_map_details(file, map);
-            maps[map].noise_offset[0].x = read_f32(file);
-            maps[map].noise_offset[0].y = read_f32(file);
-            maps[map].noise_offset[0].z = read_f32(file);
-            maps[map].noise_offset[1].x = read_f32(file);
-            maps[map].noise_offset[1].y = read_f32(file);
-            maps[map].noise_offset[1].z = read_f32(file);
-            maps[map].noise_range[0].min = read_f32(file);
-            maps[map].noise_range[0].max = read_f32(file);
-            maps[map].noise_range[1].min = read_f32(file);
-            maps[map].noise_range[1].max = read_f32(file);
-            read_string(file, maps[map].name, 256);
         }
         file.close();
         current_map = 0;
     }
-    catch (const std::exception& e) {
+    catch (const std::exception& e) 
+    {
         file.close();
-        return;
     }
 }
 
@@ -117,6 +113,17 @@ void RLGame::_read_noise_from_file(std::ifstream &file, FastNoiseLite &noise) {
 }
 
 void RLGame::_read_map_details(std::ifstream &file, int map_index) {
+    maps[map_index].noise_offset[0].x = read_f32(file);
+    maps[map_index].noise_offset[0].y = read_f32(file);
+    maps[map_index].noise_offset[0].z = read_f32(file);
+    maps[map_index].noise_offset[1].x = read_f32(file);
+    maps[map_index].noise_offset[1].y = read_f32(file);
+    maps[map_index].noise_offset[1].z = read_f32(file);
+    maps[map_index].noise_range[0].min = read_f32(file);
+    maps[map_index].noise_range[0].max = read_f32(file);
+    maps[map_index].noise_range[1].min = read_f32(file);
+    maps[map_index].noise_range[1].max = read_f32(file);
+    read_string(file, maps[map_index].name, 256);
 }
 
 ChunkBits* RLGame::get_chunk() {
@@ -180,17 +187,20 @@ RLGame::RLGame() {
     colors[ImGuiCol_Border] = ImVec4(0.3f, 0.2f, 0.05f, 0.3f);
 
     material_default = LoadMaterialDefault();
+    material_default.maps[MATERIAL_MAP_DIFFUSE].color = { 255, 255, 255, 255 };
 }
 
 RLGame::~RLGame() {
     // unload other stuff here
     
     // unload meshes
-    for (auto& node : nodes) {
+    //for (auto& node : nodes) {
         //UnloadMesh(*node.m.mesh);
-        delete node.m.mesh;
-        node.m.mesh = nullptr;
-    }
+        //delete node.m.mesh;
+        //node.m.mesh = nullptr;
+    //}
+
+    nodes.clear(); // done in destructors
 
     rlImGuiShutdown();
     CloseWindow();
@@ -198,8 +208,8 @@ RLGame::~RLGame() {
 
 int RLGame::_get_thread_list_left() {
     mutex.lock();
-    int count = nodes_list_chunks.size();
-    count += nodes_list_faces.size();
+    int count = nodes_chunks.size();
+    count += nodes_faces.size();
     mutex.unlock();
     return count;
 }
@@ -230,9 +240,8 @@ bool RLGame::run() {
         EndMode3D();
 
         // right mouse button
-        if (IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
-            UpdateCamera(&camera, CAMERA_FIRST_PERSON);
-        }
+        //if (IsMouseButtonDown(MOUSE_BUTTON_RIGHT))
+            UpdateCamera(&camera, CAMERA_ORBITAL);
 
         _draw_ui();
 
@@ -249,12 +258,15 @@ bool RLGame::run() {
 void RLGame::draw_active_meshes() 
 {
     mesh_count = 0;
+    triangle_count = 0;
+
     for (OctNode &node : nodes) 
     {
         if (node.m.uploaded) 
         {
             DrawMesh(*node.m.mesh, material_default, node.m.transform_matrix);
             mesh_count++;
+            triangle_count += node.m.mesh->triangleCount;
         }
     }
 }
@@ -333,7 +345,8 @@ void RLGame::_draw_map_ui() {
     ImGui::Begin("Map");
     ImGui::InputText("Name", maps[current_map].name, 255);
 
-    ImGui::SliderInt(noise_edit_index ? "- blocks" : "+ blocks", &noise_edit_index, 0, 1);
+    ImGui::Checkbox("Use extra noise", &maps[current_map].noise_use_extra);
+    ImGui::SliderInt(noise_edit_index ? "- blocks" : "+ blocks", &noise_edit_index, 0, maps[current_map].noise_use_extra ? 1 : 0);
     edit |= ImGui::SliderInt("Bias", &noise_bias, 0, 512);
     edit |= ImGui::SliderFloat2("Range", &maps[current_map].noise_range[noise_edit_index].min, 0.01f, 1.0f);
     if (ImGui::Button("Generate")) {
@@ -352,7 +365,10 @@ void RLGame::_draw_map_ui() {
         (pos_max.z - pos_min.z) / lod_max,
         (pos_max.x - pos_min.x) / lod_max * (pos_max.y - pos_min.y) / lod_max * (pos_max.z - pos_min.z) / lod_max);
     
-    ImGui::Text("drawn %d meshes", mesh_count);
+    uint64_t total_blocks = nodes_total_block_count.load();
+    int total_faces = face_count.load();
+    ImGui::Text("drawn %d meshes, faces %d (+ %d threads)\nTotal blocks %lu", mesh_count, total_faces, threads_active.load(), total_blocks);
+    ImGui::Text("Triangle count: %d", triangle_count);
 
     ImGui::End();
 }
@@ -387,92 +403,24 @@ bool RLGame::get_block(int x, int y, int z)
     for (OctNode &node : nodes) 
     {
         if (node.lod == lod_min && 
-            x >= node.pos.x && x < node.pos.x + node.lod &&
-            y >= node.pos.y && y < node.pos.y + node.lod &&
-            z >= node.pos.z && z < node.pos.z + node.lod) 
+            x >= node.pos.x && x < node.pos.x + lod_max &&
+            y >= node.pos.y && y < node.pos.y + lod_max &&
+            z >= node.pos.z && z < node.pos.z + lod_max) 
         {
-            if (node.chunk) {
-                return node.chunk->data[z - node.pos.z][y - node.pos.y][x - node.pos.x] & 0x80;
-            }
-            else
-            {
-                return node.blocks > 0; // true if full, false for empty
+            // TODO now this bit needs fixing...
+            for (auto &child : node.children) {
+                if (child.lod == lod_min && 
+                    x >= child.pos.x && x < child.pos.x + lod_max &&
+                    y >= child.pos.y && y < child.pos.y + lod_max &&
+                    z >= child.pos.z && z < child.pos.z + lod_max) 
+                {
+                    return child.blocks; // true if full, false for empty
+                }
             }
         }
     }
     
     return false;
-}
-
-int RLGame::_generate_and_check_node(RLGame *game, OctNode *node) {
-    // generate node and check if it is empty or full
-    // if empty, set node->full_flag = 0
-    // if full, set node->full_flag = 1
-
-    node->blocks = 0;
-    node->chunk = game->get_chunk();
-
-    for (int z = 0; z < game->lod_min; z++) 
-    {
-        for (int y = 0; y < game->lod_min; y++) 
-        {
-            for (int x = 0; x < game->lod_min; x++) 
-            {
-                // check if block is empty or full
-                // if empty, set node->full_flag = 0
-                // if full, set node->full_flag = 1
-                float x_pos = node->pos.x + x;
-                float y_pos = node->pos.y + y;
-                float z_pos = node->pos.z + z;
-                
-                float value = game->maps[game->current_map].noise[0].GetNoise(
-                    x_pos + game->maps[game->current_map].noise_offset[0].x, 
-                    y_pos + game->maps[game->current_map].noise_offset[0].y, 
-                    z_pos + game->maps[game->current_map].noise_offset[0].z);
-
-                value = (value + 1.0f) / 2.0f; // normalize to 0-1
-
-                if (value > game->maps[game->current_map].noise_range[0].min && 
-                    value < game->maps[game->current_map].noise_range[0].max) 
-                {
-                    bool block = true;
-                    float remove_value = game->maps[game->current_map].noise[1].GetNoise(
-                        x_pos + game->maps[game->current_map].noise_offset[1].x, 
-                        y_pos + game->maps[game->current_map].noise_offset[1].y, 
-                        z_pos + game->maps[game->current_map].noise_offset[1].z);
-
-                    remove_value = (remove_value + 1.0f) / 2.0f; // normalize to 0-1
-
-                    if (remove_value > game->maps[game->current_map].noise_range[1].min && 
-                        remove_value < game->maps[game->current_map].noise_range[1].max) 
-                    {
-                        block = false;
-                    }
-                    if (block) {
-                        node->chunk->data[z][y][x] = 0x80; // bit 7 set
-                        node->blocks++;
-                    }
-                }
-            }
-        }
-    }
-
-    int lod = game->lod_min * game->lod_min * game->lod_min;
-
-    if (node->blocks < game->noise_bias) 
-    {
-        node->blocks = 0;
-        game->put_chunk(node->chunk);
-        node->chunk = nullptr;
-    } 
-    else if (node->blocks >= lod - game->noise_bias) 
-    {
-        node->blocks = lod;
-        game->put_chunk(node->chunk);
-        node->chunk = nullptr;
-    }
-
-    return node->blocks;
 }
 
 void RLGame::build_nodes(Camera3D *camera) {
@@ -517,40 +465,67 @@ void RLGame::build_nodes(Camera3D *camera) {
         }
     }
 
-    for (OctNode &node : nodes) nodes_list_chunks.push_back(&node);
+    for (OctNode &node : nodes) nodes_chunks.push_back(&node);
 
     // activate background threads to process nodes
+
+    nodes_total_block_count.store(0);
+
+    threads_state.store(1);
+    threads_active.store(0);
 
     for (int i = 0; i < ui_threads; i++) {
         auto &thread = threads.emplace_back(process_nodes_thread, this);
     }
 }
 
-void RLGame::process_nodes_thread(RLGame *game) {
+void RLGame::process_nodes_thread(RLGame *game) 
+{
+    game->threads_active.fetch_add(1);
     OctNode *node = nullptr;
-
     game->mutex.lock();
     
-    while (game->nodes_list_chunks.size() > 0) 
+    while (game->nodes_chunks.size() > 0) 
     {
-        node = game->nodes_list_chunks.back();
-        game->nodes_list_chunks.pop_back();
+        int state = game->threads_state.load();
+
+        node = game->nodes_chunks.back();
+        game->nodes_chunks.pop_back();
         
         game->mutex.unlock();
-        node->blocks += game->process_node_in_background(game, node);
 
+        uint64_t blocks = game->process_node_in_background(game, node);
+        game->nodes_total_block_count.fetch_add(blocks);
+
+        game->mutex.lock();
+        game->nodes_faces.push_back(node);
+
+        if (state == 1 && game->nodes_chunks.empty()) 
+        {
+            game->threads_state.store(2);
+        }
+    }
+
+    // TODO: fix the bug here... (hmm I've got an idea)
+    while (game->threads_state < 2) 
+    {
+        game->mutex.unlock();
         //std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        std::this_thread::yield();
         game->mutex.lock();
     }
 
-    game->nodes_list_faces.push_back(node);
-
+    std::cout << "Thread face lists left: " << game->nodes_faces.size() << std::endl;
     // generate face data
+    node->m.vertices.clear();
+    node->m.normals.clear();
+    node->m.uvs.clear();
+    node->m.indices.clear();
 
-    while (game->nodes_list_faces.size() > 0)
+    while (game->nodes_faces.size() > 0)
     {
-        node = game->nodes_list_faces.back();
-        game->nodes_list_faces.pop_back();
+        node = game->nodes_faces.back();
+        game->nodes_faces.pop_back();
         
         game->mutex.unlock();
         game->generate_face_data(game, node);
@@ -562,116 +537,132 @@ void RLGame::process_nodes_thread(RLGame *game) {
     }
     
     game->mutex.unlock();
+    game->threads_active.fetch_sub(1);
 }
 
 void RLGame::generate_face_data(RLGame *game, OctNode *node) 
 {
-    if (node->lod > game->lod_min) 
+    int x_off = node->pos.x;
+    int y_off = node->pos.y;
+    int z_off = node->pos.z;
+    
+
+    int blocks_processed = 0;
+
+    for (int z = 0; z < game->lod_min; z++) 
     {
-        for (OctNode &child : node->children) 
+        for (int y = 0; y < game->lod_min; y++) 
         {
-            game->generate_face_data(game, &child);
-        }        
-    } 
-    else 
-    {
-        std::vector<ChunkBits*> visible_chunks;
-        
-        if (node->chunk) 
-        {
-            int blocks_processed = 0;
-            for (int z = 0; z < game->lod_min; z++) 
+            for (int x = 0; x < game->lod_min; x++) 
             {
-                for (int y = 0; y < game->lod_min; y++) 
+                uint8_t block = game->get_block(x + x_off, y + y_off, z + z_off) & 128;
+
+                if (block) 
                 {
-                    for (int x = 0; x < game->lod_min; x++) 
+                    bool left   = game->get_block(x + x_off - 1, y + y_off,     z + z_off);
+                    bool right  = game->get_block(x + x_off + 1, y + y_off,     z + z_off);
+                    bool front  = game->get_block(x + x_off,     y + y_off - 1, z + z_off);
+                    bool back   = game->get_block(x + x_off,     y + y_off + 1, z + z_off);
+                    bool top    = game->get_block(x + x_off,     y + y_off,     z + z_off - 1);
+                    bool bottom = game->get_block(x + x_off,     y + y_off,     z + z_off + 1);
+                    
+                    block |= (left  << 0) | (right  << 1) | 
+                             (top   << 2) | (bottom << 3) | 
+                             (front << 4) | (back   << 5);
+                    
+                    if ((block & 0x3F) == 0x3F) // fully obscured by neighbors
                     {
-                        uint8_t block = node->chunk->data[z][y][x];
-
-                        if (block) 
-                        {
-                            bool left   = game->get_block(x + node->pos.x - 1, y + node->pos.y,     z + node->pos.z);
-                            bool right  = game->get_block(x + node->pos.x + 1, y + node->pos.y,     z + node->pos.z);
-                            bool front  = game->get_block(x + node->pos.x,     y + node->pos.y - 1, z + node->pos.z);
-                            bool back   = game->get_block(x + node->pos.x,     y + node->pos.y + 1, z + node->pos.z);
-                            bool top    = game->get_block(x + node->pos.x,     y + node->pos.y,     z + node->pos.z - 1);
-                            bool bottom = game->get_block(x + node->pos.x,     y + node->pos.y,     z + node->pos.z + 1);
-                            
-                            block |= (left  << 0) | (right  << 1) | 
-                                     (top   << 2) | (bottom << 3) | 
-                                     (front << 4) | (back   << 5);
-                            
-                            if ((block & 0x3F) == 0x3F) 
-                            {
-                                // All faces are hidden, no need to render
-                            } 
-                            else 
-                            {
-                                blocks_processed++;
-                                // At least one face is visible
-                            }
-                        }
-                    }
-                }
-            }
-            // blocks_processed count of visible blocks
-            if (blocks_processed > 0) 
-            {
-                visible_chunks.push_back(node->chunk);
-            }
-        }
-
-        MeshData &m = node->m;
-        m.pos = node->pos;
-
-        m.transform_matrix = MatrixIdentity();
-
-        m.transform_matrix = MatrixTranslate(
-            m.pos.x,
-            m.pos.y,
-            m.pos.z
-        );
-
-
-        for (ChunkBits* chunk : visible_chunks) 
-        {
-            for (int z = 0; z < game->lod_min; z++) 
-            {
-                for (int y = 0; y < game->lod_min; y++) 
-                {
-                    for (int x = 0; x < game->lod_min; x++) 
+                        // All faces are hidden, no need to render
+                    } 
+                    else 
                     {
-                        uint8_t block = chunk->data[z][y][x];
-                        if (block & 128) 
-                        {
-                            if ((block & 1) == 0) _add_x_face(m, x, y, z, true);
-                            if ((block & 2) == 0) _add_x_face(m, x + 1, y, z, false);
-
-                            if ((block & 4) == 0) _add_y_face(m, x, y, z, true);
-                            if ((block & 8) == 0) _add_y_face(m, x, y + 1, z, false);
-
-                            if ((block & 16) == 0) _add_z_face(m, x, y, z, true);
-                            if ((block & 32) == 0) _add_z_face(m, x, y, z + 1, false);
-                        }
+                        blocks_processed++;
+                        // At least one face is visible
                     }
                 }
             }
         }
     }
+
+    MeshData &m = node->m;
+    m.pos = node->pos;
+
+    //m.transform_matrix = MatrixIdentity();
+
+    m.transform_matrix = MatrixTranslate(
+        m.pos.x,
+        m.pos.y,
+        m.pos.z
+    );
+
+    for (int z = 0; z < game->lod_max; z++)
+    {
+        for (int y = 0; y < game->lod_max; y++)
+        {
+            for (int x = 0; x < game->lod_max; x++)
+            {
+                uint8_t block = game->get_block(x + node->pos.x, y + node->pos.y, z + node->pos.z);
+                
+                if (block & 128) 
+                {
+                    if ((block & 1) == 0) { m._add_x_face(x + x_off,     y + y_off, z + z_off, true); game->face_count.fetch_add(1); }
+                    if ((block & 2) == 0) { m._add_x_face(x + x_off + 1, y + y_off, z + z_off, false); game->face_count.fetch_add(1); }
+
+                    if ((block & 4) == 0) { m._add_y_face(x + x_off,     y + y_off, z + z_off, true); game->face_count.fetch_add(1); }
+                    if ((block & 8) == 0) { m._add_y_face(x + x_off,     y + y_off + 1, z + z_off, false); game->face_count.fetch_add(1); }
+
+                    if ((block & 16) == 0) { m._add_z_face(x + x_off,    y + y_off, z + z_off, true); game->face_count.fetch_add(1); }
+                    if ((block & 32) == 0) { m._add_z_face(x + x_off,    y + y_off, z + z_off + 1, false); game->face_count.fetch_add(1); }
+                }
+            }
+        }
+    }
+
+    // TODO: Now fix this bit...
+    /*for (OctNode* node : visible_nodes) 
+    {
+        int blocks_processed = 0;
+
+        for (int z = 0; z < game->lod_min; z++) 
+        {
+            for (int y = 0; y < game->lod_min; y++) 
+            {
+                for (int x = 0; x < game->lod_min; x++) 
+                {
+                    uint8_t block = node->chunk->data[z][y][x];
+                    if (block & 128) 
+                    {
+                        if ((block & 1) == 0) { _add_x_face(m, x + x_off,     y + y_off, z + z_off, true); game->face_count.fetch_add(1); }
+                        if ((block & 2) == 0) { _add_x_face(m, x + x_off + 1, y + y_off, z + z_off, false); game->face_count.fetch_add(1); }
+
+                        if ((block & 4) == 0) { _add_y_face(m, x + x_off,     y + y_off, z + z_off, true); game->face_count.fetch_add(1); }
+                        if ((block & 8) == 0) { _add_y_face(m, x + x_off,     y + y_off + 1, z + z_off, false); game->face_count.fetch_add(1); }
+
+                        if ((block & 16) == 0) { _add_z_face(m, x + x_off,    y + y_off, z + z_off, true); game->face_count.fetch_add(1); }
+                        if ((block & 32) == 0) { _add_z_face(m, x + x_off,    y + y_off, z + z_off + 1, false); game->face_count.fetch_add(1); }
+                        
+                        blocks_processed++;
+                    }
+                }
+            }
+        }
+
+        //std::cout << "Processed " << blocks_processed << " blocks for node at " << node->pos.x << ", " << node->pos.y << ", " << node->pos.z << std::endl;
+    }*/
 }
 
 int RLGame::process_node_in_background(RLGame *game, OctNode *node) {
     if (node->lod == game->lod_min) {
         return game->_generate_and_check_node(game, node);
     } else {
-        return game->_split_node(game, node);
+        return game->_split_node(game, node); // TODO
     }
 }
 
 int RLGame::_split_node(RLGame *game, OctNode *node) 
 {
     int half_lod = node->lod >> 1;
-    int i = 0;
+    node->blocks = 0;
     for (int z = 0; z < 2; z++) 
     {
         for (int y = 0; y < 2; y++) 
@@ -695,6 +686,84 @@ int RLGame::_split_node(RLGame *game, OctNode *node)
             }
         }
     }
+    return node->blocks; // TODO 
+}
+
+int RLGame::_generate_and_check_node(RLGame *game, OctNode *node) {
+    // generate node and check if it is empty or full
+    // if empty, set node->full_flag = 0
+    // if full, set node->full_flag = 1
+
+    node->blocks = 0;
+    node->chunk = game->get_chunk();
+
+    for (int z = 0; z < game->lod_min; z++) 
+    {
+        for (int y = 0; y < game->lod_min; y++) 
+        {
+            for (int x = 0; x < game->lod_min; x++) 
+            {
+                // check if block is empty or full
+                // if empty, set node->full_flag = 0
+                // if full, set node->full_flag = 1
+                float x_pos = node->pos.x + x;
+                float y_pos = node->pos.y + y;
+                float z_pos = node->pos.z + z;
+
+                bool block = false;
+                
+                float value = game->maps[game->current_map].noise[0].GetNoise(
+                    x_pos + game->maps[game->current_map].noise_offset[0].x, 
+                    y_pos + game->maps[game->current_map].noise_offset[0].y, 
+                    z_pos + game->maps[game->current_map].noise_offset[0].z);
+
+                value = (value + 1.0f) / 2.0f; // normalize to 0-1
+
+                if (value > game->maps[game->current_map].noise_range[0].min && 
+                    value < game->maps[game->current_map].noise_range[0].max) 
+                {
+                    block = true;
+
+                    if (game->maps[game->current_map].noise_use_extra) 
+                    {
+                        float remove_value = game->maps[game->current_map].noise[1].GetNoise(
+                            x_pos + game->maps[game->current_map].noise_offset[1].x, 
+                            y_pos + game->maps[game->current_map].noise_offset[1].y, 
+                            z_pos + game->maps[game->current_map].noise_offset[1].z);
+
+                        remove_value = (remove_value + 1.0f) / 2.0f; // normalize to 0-1
+
+                        if (remove_value > game->maps[game->current_map].noise_range[1].min && 
+                            remove_value < game->maps[game->current_map].noise_range[1].max) 
+                        {
+                            block = false;
+                        }
+                    }
+
+                    if (block) {
+                        node->chunk->data[z & 7][y & 7][x & 7] = 0x80; // bit 7 set
+                        node->blocks++;
+                    }
+                }
+            }
+        }
+    }
+
+    int lod = game->lod_min * game->lod_min * game->lod_min;
+
+    if (node->blocks < game->noise_bias) 
+    {
+        node->blocks = 0;
+        game->put_chunk(node->chunk);
+        node->chunk = nullptr;
+    } 
+    else if (node->blocks >= lod - game->noise_bias) 
+    {
+        node->blocks = lod;
+        game->put_chunk(node->chunk);
+        node->chunk = nullptr;
+    }
+
     return node->blocks;
 }
 

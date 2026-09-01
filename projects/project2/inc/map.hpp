@@ -2,6 +2,7 @@
 #define MAP_HPP
 
 #include "FastNoiseLite.h"
+#include <atomic>
 #include <mutex>
 #include <raylib.h>
 #include <raymath.h>
@@ -47,19 +48,18 @@ struct MeshData { // TODO destroy on application close
 
     Matrix transform_matrix; // this variable is used to offset the mesh vertices in the world space
     Vector3I pos;
+
     std::vector<Vector3> vertices;
     std::vector<Vector3> normals;
     std::vector<Vector2> uvs;
     std::vector<uint16_t> indices;
     
     bool uploaded = false;
+
+    void _add_x_face(float x, float y, float z, bool neg = false);
+    void _add_y_face(float x, float y, float z, bool neg = false);
+    void _add_z_face(float x, float y, float z, bool neg = false);
 };
-
-void _add_x_face(MeshData &m, float x, float y, float z, bool neg = false);
-void _add_y_face(MeshData &m, float x, float y, float z, bool neg = false);
-void _add_z_face(MeshData &m, float x, float y, float z, bool neg = false);
-
-
 
 /************************************************************************
     8x8x8 = 512 bytes per chunk
@@ -88,7 +88,7 @@ struct Map {
     std::vector<FastNoiseLite>  noise {{}, {}}; // 0 - add blocks  1 - remove blocks
     std::vector<Range>          noise_range {{0.01f, 1.0f}, {0.01f, 1.0f}}; // using normalised noise values
     std::vector<Vector3>        noise_offset {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}};
-    
+    bool                        noise_use_extra = false;
 }; // Map
 
 struct RLGame {
@@ -105,22 +105,25 @@ struct RLGame {
 
     void draw_active_meshes();
     int mesh_count = 0;
+    std::atomic_int face_count = 0;
+    int triangle_count = 0;
 
     float ui_zoom = 2.0f;
-    int ui_fps = 60;
+    int ui_fps = 144;
     int ui_threads = 16;
 
     bool edit;
 
     Camera3D camera = {
-            {0, 24, -80}, 
+            {10, 24, -80}, 
             {0, 0, 0}, 
             {0, 1, 0},
             45,
             CAMERA_PERSPECTIVE
     };
 
-    struct {
+    struct 
+    {
         const char *NoiseTypeNames[6] = { "OpenSimplex2", "OpenSimplex2S", "Cellular", "Perlin", "ValueCubic", "Value" };
         const char *RotationType3DNames[3] = { "None", "ImproveXYPlanes", "ImproveXZPlanes" };
         const char *FractalTypeNames[6] = { "None", "FBm", "Ridged", "PingPong", "DomainWarpProgressive", "DomainWarpIndependant" };
@@ -136,6 +139,9 @@ struct RLGame {
     void build_nodes(Camera3D *camera);
 
     std::vector<std::thread> threads;
+    std::atomic_int threads_state = 0; // 0 = waiting for node chunks, 1 = waiting for face data
+    std::atomic_int threads_active = 0;
+
     std::mutex mutex;
     std::mutex chunks_mutex;
 
@@ -169,13 +175,14 @@ struct RLGame {
 
     Vector3I position, pos_min, pos_max;
     std::vector<OctNode> nodes;
+    std::atomic_uint64_t nodes_total_block_count = 0;
 
     bool get_block(int x, int y, int z);
 
     //std::vector<ChunkBits> chunks;
     
-    std::vector<OctNode*> nodes_list_chunks;
-    std::vector<OctNode*> nodes_list_faces;
+    std::vector<OctNode*> nodes_chunks;
+    std::vector<OctNode*> nodes_faces;
 
     Material material_default;
 };
