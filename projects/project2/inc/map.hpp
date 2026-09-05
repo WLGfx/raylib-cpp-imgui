@@ -185,6 +185,7 @@ struct RLGame {
     std::vector<OctNode*> nodes_faces;
 
     Material material_default;
+    Mesh test_mesh;
 };
 
 } // namespace

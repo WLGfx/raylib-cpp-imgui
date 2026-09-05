@@ -37,6 +37,12 @@ endif()
 message(STATUS "Found imgui include: ${IMGUI_INCLUDE_DIR}")
 message(STATUS "Found imgui library: ${IMGUI_LIBRARY}")
 
+# rlImGui source files
+set(RLIMGUI_DIR "${CMAKE_SOURCE_DIR}/extra/rlImGui")
+set(RLIMGUI_SOURCES
+    ${RLIMGUI_DIR}/rlImGui.cpp
+)
+
 # Add bundled raylib-cpp
 set(BUILD_RAYLIB_CPP_EXAMPLES OFF CACHE BOOL "" FORCE)
 add_subdirectory(extra/raylib-cpp)

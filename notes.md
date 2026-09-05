@@ -83,38 +83,46 @@ Disability Forms UK
 #benefitappeal
 #DisabilitySupport See less
 
-
-1. Setup scene layout
-2. Setup camera
-3. Setup lighting
-4. Setup UI
-5. Setup input
-6. Setup rendering
-7. Setup physics
-8. Setup audio
-9. Setup networking
-10. Setup file I/O
-11. Setup error handling
-12. Setup logging
-13. Setup testing
-14. Setup documentation
-15. Setup deployment
-16. Setup maintenance
-17. Setup updates
-18. Setup support
-19. Setup community
-20. Setup marketing
-
-All of the above is useless now as I've moved on.
-
 Anyway...
 
 1. Camera controls (so much needed)
 2. Mesh generation (maybe per chunk by lod/detai)
 3. Zoom control
 
-I'm now thinking of generating two noise maps, an add and a sub maps.
+I'm now thinking of generating two noise maps, an add and sub maps.
 The reason behind it is not using curves, I can turn this into a fast
 local world space generator. At the moment I still have 2 bits left
 on the face generation.
+
+Color Float[4] = 16 bytes
+Color uint8[4] = 4 bytes (12 bytes to spare)
+
+CPU bound functionality
+
+    1. Noise generation
+        - 3D noise as bit data for extra space
+        - 3D biome generation
+
+GPU bound functionality
+
+    1. Mesh generation (transform feedback)
+        - Push 3d noise
+        - Geometry shader (generation is poor on cpu)
+        - Possibility to sample biome data
+        - Transform feedback to generate mesh
+
+Using compute instead of geometry shaders will give me more control over the mesh generation process.
+After asking DeepSeek the process, GLES 3.1+ or Desktop GL is required.
+Using an index list is something I'll consider, as I can simply just pass triangles as 3 vertices each.
+
+1. Get lights working in 3d renderer.
+2. Get shadows working in 3d renderer.
+3. Work on CPU noise generation and CPU bound optimisations (octree).
+4. Convert octree for GPU transport.
+5. GPU compute for mesh outputting.
+
+Also thinking about implementing a biome (or similar) to use when extracting
+the bit data ready to upload to the GPU. Packed bit data only uses a single bit
+to represent blocks. However when uploading to the GPU I can have a biome
+range, 0 - no block, 1 - 255 biome setting for the block.
 

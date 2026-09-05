@@ -3,6 +3,7 @@
 #include <imgui.h>
 #include <iostream>
 #include <raylib.h>
+#include <raymath.h>
 #include <thread>
 
 namespace WL {
@@ -187,20 +188,15 @@ RLGame::RLGame() {
     colors[ImGuiCol_Border] = ImVec4(0.3f, 0.2f, 0.05f, 0.3f);
 
     material_default = LoadMaterialDefault();
-    material_default.maps[MATERIAL_MAP_DIFFUSE].color = { 255, 255, 255, 255 };
+    material_default.maps[MATERIAL_MAP_DIFFUSE].color = { 255, 0, 0, 255 };
+
+    test_mesh = GenMeshCylinder(8.0f, 4.0f, 16);
 }
 
 RLGame::~RLGame() {
     // unload other stuff here
-    
-    // unload meshes
-    //for (auto& node : nodes) {
-        //UnloadMesh(*node.m.mesh);
-        //delete node.m.mesh;
-        //node.m.mesh = nullptr;
-    //}
 
-    nodes.clear(); // done in destructors
+    nodes.clear(); // cleanup done in destructors
 
     rlImGuiShutdown();
     CloseWindow();
@@ -236,6 +232,12 @@ bool RLGame::run() {
         DrawLine3D({0, 0, -64}, {0, 64, 0}, WHITE);
 
         draw_active_meshes();
+
+        // TODO test default material
+        DrawMesh(test_mesh, material_default, MatrixIdentity());
+        DrawMesh(test_mesh, material_default, MatrixTranslate(16, 0, 0));
+        DrawMesh(test_mesh, material_default, MatrixTranslate(-16, 0, 0));
+
 
         EndMode3D();
 
@@ -500,7 +502,7 @@ void RLGame::process_nodes_thread(RLGame *game)
         game->mutex.lock();
         game->nodes_faces.push_back(node);
 
-        if (state == 1 && game->nodes_chunks.empty()) 
+        if (state == 1 && game->nodes_chunks.empty())
         {
             game->threads_state.store(2);
         }
