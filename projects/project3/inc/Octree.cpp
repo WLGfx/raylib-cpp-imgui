@@ -2,6 +2,12 @@
 
 namespace wl {
 
+const char* noise_type_names[3] = {
+    "Add",
+    "Remove",
+    "Invert"
+};
+
 size_t Octree::Chunks::get_chunk() 
 {
     if (free.empty()) {
