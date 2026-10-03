@@ -1,9 +1,44 @@
 #include "App.h"
 
 #include <cmath>
+#include <imgui.h>
 
 namespace wl
 {
+
+    void App::Defaults::_ui_show_curve_previews(MapInfo &map)
+    {
+        if (!show_preview) return;
+        
+        if (previews_dirty)
+        {
+            if (map.curve.x.type <= CurveType::CURVE_07) draw_image_curve(preview[0], map.curve.x);
+            else draw_image_ease(preview[0], map.curve.x);
+
+            if (map.curve.y.type <= CurveType::CURVE_07) draw_image_curve(preview[1], map.curve.y);
+            else draw_image_ease(preview[1], map.curve.y);
+            
+            if (map.curve.z.type <= CurveType::CURVE_07) draw_image_curve(preview[2], map.curve.z);
+            else draw_image_ease(preview[2], map.curve.z);
+            
+            // Update textures
+            textures[0] = LoadTextureFromImage(preview[0]);
+            textures[1] = LoadTextureFromImage(preview[1]);
+            textures[2] = LoadTextureFromImage(preview[2]);
+            
+            previews_dirty = false;
+        }
+        
+        ImGui::Begin("Curve Previews",NULL, ImGuiWindowFlags_AlwaysAutoResize);
+        
+        ImGui::Image((ImTextureID)textures[0].id, ImVec2(preview_size, preview_size));
+        ImGui::SameLine();
+        ImGui::Image((ImTextureID)textures[1].id, ImVec2(preview_size, preview_size));
+        ImGui::SameLine();
+        ImGui::Image((ImTextureID)textures[2].id, ImVec2(preview_size, preview_size));
+        
+        ImGui::End();
+    }
     /*
         Curve functions (advanced)
     */

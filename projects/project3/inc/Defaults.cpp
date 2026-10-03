@@ -71,7 +71,7 @@ void App::Defaults::draw_image_ease(Image &img, CurveInfo &info)
 {
     ImageDrawRectangle(&img, 0, 0, preview_size, preview_size, BLACK);
     for (int x = 0; x < preview_size; x++) {
-        float t = (float)x / preview_size;
+        float t = 1.0f / preview_size * x;
         float value = 0;
         switch (info.type) {
             case CurveType::EASE_IN_SINE:
@@ -168,37 +168,11 @@ void App::Defaults::draw_image_ease(Image &img, CurveInfo &info)
             default:
                 break;
         }
-        int y = (int)((value + 1.0f) * preview_size / 2.0f);
+        int y = (int)(value * preview_size);
         ImageDrawLine(&img, x, preview_size, x, preview_size - y, WHITE);
     }
 }
 
-void App::Defaults::_ui_show_curve_previews(MapInfo &map)
-{
-    if (!show_preview) return;
-    
-    if (previews_dirty)
-    {
-        if (map.curve.x.type <= CurveType::CURVE_07) draw_image_curve(preview[0], map.curve.x);
-        else draw_image_ease(preview[0], map.curve.x);
-        if (map.curve.y.type <= CurveType::CURVE_07) draw_image_curve(preview[1], map.curve.y);
-        else draw_image_ease(preview[1], map.curve.y);
-        if (map.curve.z.type <= CurveType::CURVE_07) draw_image_curve(preview[2], map.curve.z);
-        else draw_image_ease(preview[2], map.curve.z);
-        
-        // Update textures
-        textures[0] = LoadTextureFromImage(preview[0]);
-        textures[1] = LoadTextureFromImage(preview[1]);
-        textures[2] = LoadTextureFromImage(preview[2]);
-        
-        previews_dirty = false;
-    }
-    
-    ImGui::Begin("Curve Previews");
-    ImGui::Image((ImTextureID)textures[0].id, ImVec2(preview_size, preview_size));
-    ImGui::Image((ImTextureID)textures[1].id, ImVec2(preview_size, preview_size));
-    ImGui::Image((ImTextureID)textures[2].id, ImVec2(preview_size, preview_size));
-    ImGui::End();
-}
+
 
 }
