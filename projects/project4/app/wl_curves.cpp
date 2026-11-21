@@ -1,10 +1,10 @@
-#include "curves.hpp"
+#include "wl_curves.hpp"
 
 #include <cmath>
 
 namespace wl
 {
-const float PI = 3.14159265358979323846f;
+static const float PI = 3.14159265358979323846f;
 
 /*
     Curve functions (advanced)

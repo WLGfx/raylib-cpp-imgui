@@ -1,4 +1,4 @@
-#include "app/app.hpp"
+#include "app/wl_app.hpp"
 #include <raylib.h>
 
 int main() 

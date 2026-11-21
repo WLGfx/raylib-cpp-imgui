@@ -1,8 +1,6 @@
 #ifndef CURVES_HPP
 #define CURVES_HPP
 
-#include <vector>
-
 namespace wl
 {
 

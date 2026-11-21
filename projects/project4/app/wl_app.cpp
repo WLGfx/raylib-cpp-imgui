@@ -1,4 +1,7 @@
-#include "app.hpp"
+#include "wl_app.hpp"
+
+#include "rlImGui.h"
+#include <raylib.h>
 
 namespace wl
 {
@@ -9,6 +12,15 @@ App::App(int width, int height, const char* title)
     InitWindow(width, height, title);
     SetWindowState(FLAG_WINDOW_RESIZABLE);
     SetTargetFPS(60);
+
+    rlImGuiSetup(true);
+}
+
+App::~App()
+{
+    rlImGuiShutdown();
+
+    CloseWindow();
 }
 
 void App::update()
@@ -18,7 +30,9 @@ void App::update()
     if (_running)
     {
         BeginDrawing();
-        ClearBackground(RAYWHITE);
+        ClearBackground(DARKBROWN);
+
+        editor.update();
 
         EndDrawing();
     }
