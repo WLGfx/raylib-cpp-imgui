@@ -1,11 +1,14 @@
-#include "app/wl_app.hpp"
+#include "app/app.hpp"
+#include <iostream>
 #include <raylib.h>
 
-int main() 
+int main()
 {
     wl::App app(1280, 720, "Hello world!");
 
-    while (app.running()) 
+    std::cout << "App() initialised" << std::endl;
+
+    while (app.running())
     {
         app.update();
     }

@@ -1,12 +1,17 @@
 #ifndef CURVES_HPP
 #define CURVES_HPP
 
+#include <raylib.h>
+
+#include <vector>
+
 namespace wl
 {
+#define PI 3.14159265358979323846f
 
-enum class CurveType
+enum class CurveType : unsigned char
 {
-    NONE,
+    NONE = 0,
 
     // output values between 0 and 1
 
@@ -104,6 +109,21 @@ float easeInBounce(float x);
 float easeOutBounce(float x);
 float easeInOutBounce(float x);
 
+struct CurveTexture
+{
+    CurveType type;
+    Texture2D texture;
+    CurveTexture(CurveType t, int width, int height);
+    ~CurveTexture();
+};
+
+extern std::vector<CurveTexture> curve_textures;
+
+void GenerateCurveTextures(int width, int height);
+void DrawCurveTexture(CurveType type, int x, int y);
+void DrawCurveUIType(CurveType& type, const char* label, int x, int y, int width, int height);
+
+extern const char* curve_names[38];
 
 } // namespace wl
 

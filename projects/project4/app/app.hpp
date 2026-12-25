@@ -3,26 +3,23 @@
 
 #include <raylib.h>
 
-#include "wl_editor.hpp"
+#include "editor.hpp"
 
 namespace wl
 {
-    struct vec3i;
-    
     struct App
     {
         App(int width, int height, const char* title);
         ~App();
 
-        Editor editor;
-        
-        void update();
         bool running();
-        
+        void update();
+
+        Editor editor;
+
         private:
         bool _running;
     };
-    
 } // namespace wl
 
 #endif
