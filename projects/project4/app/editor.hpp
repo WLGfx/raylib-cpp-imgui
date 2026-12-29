@@ -26,6 +26,7 @@ namespace wl {
             float scale = 1.5f;
             bool active = false;
             int fps = 60;
+            int current_noise_selected = -1;
         } ui;
 
         private:

@@ -111,10 +111,11 @@ void Editor::_ui_map()
         view.map.init();
     }
 
-    ImGui::BeginGroup();
+    //ImGui::BeginGroup();
     if (ImGui::Button("Noise +"))
     {
         view.map.noise.push_back({ 0, 0, 0 });
+        if (ui.current_noise_selected < 0) ui.current_noise_selected = 0;
     }
     if (view.map.noise.size() > 0)
     {
@@ -122,9 +123,44 @@ void Editor::_ui_map()
         if (ImGui::Button("Noise -"))
         {
             view.map.noise.pop_back();
+            if (ui.current_noise_selected > view.map.noise.size()) ui.current_noise_selected--;
+        }
+
+        if (view.map.noise.size() > 0)
+        {
+            const char *text[] = { "Add", "Remove" };
+
+            // add combo box with an entry for each each noise generator
+            if (ImGui::BeginCombo("Noise", 
+                TextFormat("Noise %d - %s", 
+                    ui.current_noise_selected, 
+                    view.map.noise[ui.current_noise_selected].flags ? text[0] : text[1])
+                ) )
+            {
+                for (size_t i = 0; i < view.map.noise.size(); ++i)
+                {
+                    // each noise defined as either add or remove
+                    bool is_selected = (ui.current_noise_selected == i);
+                    ImGui::PushID(i);
+                    
+                    if (ImGui::Selectable(
+                        ( view.map.noise[i].flags ? text[0] : text[1]), 
+                        is_selected) ) 
+                    {
+                        ui.current_noise_selected = i;
+                    }
+
+                    if (is_selected)
+                    {
+                        ImGui::SetItemDefaultFocus();
+                    }
+                    ImGui::PopID();
+                }
+                ImGui::EndCombo();
+            }
         }
     }
-    ImGui::EndGroup();
+    //ImGui::EndGroup();
 
     ImGui::End();
 }

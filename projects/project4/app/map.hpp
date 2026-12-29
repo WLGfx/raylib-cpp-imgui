@@ -146,6 +146,15 @@
         but that would be 8x the size of the data and not
         very cache friendly. So I will stick with 1 bit
         per voxel for now.
+    
+    What can I fit into a bit pattern
+
+    voxel type 2 bits 0 to 3
+        0       empty / air
+        1       solid
+        2       fluid
+        3       gas
+    Empty/Air (velocity)
     */
 
 namespace wl {

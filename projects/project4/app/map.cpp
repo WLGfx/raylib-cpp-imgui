@@ -52,10 +52,16 @@ void Map::set_voxel(int x, int y, int z, bool voxel)
         return;
 
     if (voxel)
+    {
         root->set_voxel(x, y, z);
+    }
     else
+    {
         if (!root->clear_voxel(x, y, z))
+        {
             root->bit_flags = 0; // if the root octant is empty, reset its bit flags
+        }
+    }
 }
 
 /*****************************************************************************
