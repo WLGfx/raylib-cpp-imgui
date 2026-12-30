@@ -170,7 +170,7 @@ namespace wl {
         FastNoiseLite noise;
         float         height = 0.8f; // height multiplier
 
-        uint8_t       flags; // bit 0 add/remove 1/0
+        bool          flags = true; // bit 0 add/remove 1/0
         std::vector<CurveType> curves;
     };
 

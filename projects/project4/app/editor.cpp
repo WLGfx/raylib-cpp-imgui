@@ -2,6 +2,7 @@
 
 #include <imgui.h>
 #include <raylib.h>
+#include "app/FastNoiseLite.h"
 #include "rlImGui.h"
 
 #include <cmath>
@@ -111,7 +112,7 @@ void Editor::_ui_map()
         view.map.init();
     }
 
-    //ImGui::BeginGroup();
+    // Noise UI
     if (ImGui::Button("Noise +"))
     {
         view.map.noise.push_back({ 0, 0, 0 });
@@ -120,14 +121,17 @@ void Editor::_ui_map()
     if (view.map.noise.size() > 0)
     {
         ImGui::SameLine();
-        if (ImGui::Button("Noise -"))
+        if (ImGui::Button("Noise -")) // fixed
         {
             view.map.noise.pop_back();
-            if (ui.current_noise_selected > view.map.noise.size()) ui.current_noise_selected--;
+            if (ui.current_noise_selected >= view.map.noise.size()) ui.current_noise_selected--;
         }
 
         if (view.map.noise.size() > 0)
         {
+            ImGui::SameLine();
+            ImGui::PushItemWidth(150 * ui.scale);
+
             const char *text[] = { "Add", "Remove" };
 
             // add combo box with an entry for each each noise generator
@@ -158,9 +162,123 @@ void Editor::_ui_map()
                 }
                 ImGui::EndCombo();
             }
+
+            ImGui::PopItemWidth();
+
+            ImGui::SameLine();
+            ImGui::Checkbox("Add", &view.map.noise[ui.current_noise_selected].flags);
+
+            ImGui::SliderFloat("Height", &view.map.noise[ui.current_noise_selected].height, 0.0001, 2);
+
+            const char *noise_type[] = {
+                "OpenSimplex2",
+                "OpenSimplex2S",
+                "Cellular",
+                "Perlin",
+                "ValueCubic",
+                "Value"
+            };
+            ImGui::PushItemWidth(120 * ui.scale);
+            int noise_type_selected = (int)view.map.noise[ui.current_noise_selected].noise.mNoiseType;
+            if (ImGui::Combo("##t", &noise_type_selected, &noise_type[0], 6))
+            {
+                view.map.noise[ui.current_noise_selected].noise.mNoiseType = (FastNoiseLite::NoiseType)noise_type_selected;
+            }
+
+            ImGui::SameLine();
+            const char *rotation_type_3d[] = {
+                "None", "XY Improve", "XZ Improve"
+            };
+            int rotation_type_selected = (int)view.map.noise[ui.current_noise_selected].noise.mRotationType3D;
+            if (ImGui::Combo("##r", &rotation_type_selected, &rotation_type_3d[0], 3))
+            {
+                view.map.noise[ui.current_noise_selected].noise.mRotationType3D = (FastNoiseLite::RotationType3D)rotation_type_selected;
+            }
+
+            ImGui::SameLine();
+            const char *fractal_type[] = {
+                "None", "FBm", "Ridged", "PinPong", "Progress", "Independ"
+            };
+            int fractal_type_selected = (int)view.map.noise[ui.current_noise_selected].noise.mFractalType;
+            if (ImGui::Combo("##f", &fractal_type_selected, &fractal_type[0], 5))
+            {
+                view.map.noise[ui.current_noise_selected].noise.mFractalType = (FastNoiseLite::FractalType)rotation_type_selected;
+            }
+
+            const char *cellular_distance_function[] = {
+                "Euclidean", "EuclideanSq", "Manhattan", "Hybrid" 
+            };
+            int cellular_distance_selected = (int)view.map.noise[ui.current_noise_selected].noise.mCellularDistanceFunction;
+            if (ImGui::Combo("##df", &cellular_distance_selected, &cellular_distance_function[0], 4))
+            {
+                view.map.noise[ui.current_noise_selected].noise.mCellularDistanceFunction = (FastNoiseLite::CellularDistanceFunction)cellular_distance_selected;
+            }
+
+            ImGui::SameLine();
+            const char *cellular_return_type[] = {
+                "Value",
+                "Distance",
+                "Distance2",
+                "DistanceAdd",
+                "DistanceSub",
+                "DistanceMul",
+                "DistanceDiv"
+            };
+            int cellular_return_selected = (int)view.map.noise[ui.current_noise_selected].noise.mCellularReturnType;
+            if (ImGui::Combo("##rt", &cellular_return_selected, &cellular_return_type[0], 7))
+            {
+                view.map.noise[ui.current_noise_selected].noise.mCellularReturnType = (FastNoiseLite::CellularReturnType)cellular_return_selected;
+            }
+
+            ImGui::SameLine();
+            const char *domain_warp_type[] = {
+                "OpenSimplex2",
+                "OpenSimplexReduced",
+                "BasicGrid"
+            };
+            int domain_warp_selected = (int)view.map.noise[ui.current_noise_selected].noise.mDomainWarpType;
+            if (ImGui::Combo("##dw", &domain_warp_selected, &domain_warp_type[0], 3))
+            {
+                view.map.noise[ui.current_noise_selected].noise.mDomainWarpType = (FastNoiseLite::DomainWarpType)domain_warp_selected;
+            }
+
+            ImGui::PopItemWidth();
+            ImGui::PushItemWidth(150 * ui.scale);
+
+            ImGui::SliderInt("Seed", &view.map.noise[ui.current_noise_selected].noise.mSeed, 0, 99999999);
+            ImGui::SameLine();
+            ImGui::SliderFloat("Freq", &view.map.noise[ui.current_noise_selected].noise.mFrequency, 0.0001, 8);
+
+            ImGui::SliderInt("Octa", &view.map.noise[ui.current_noise_selected].noise.mOctaves, 1, 16);
+            ImGui::SameLine();
+            ImGui::SliderFloat("Lacu", &view.map.noise[ui.current_noise_selected].noise.mLacunarity, 0.001, 8);
+
+            ImGui::SliderFloat("Gain", &view.map.noise[ui.current_noise_selected].noise.mGain, 0.0001, 8);
+            ImGui::SameLine();
+            ImGui::SliderFloat("WStr", &view.map.noise[ui.current_noise_selected].noise.mWeightedStrength, 0, 4);
+
+            ImGui::SliderFloat("Ping", &view.map.noise[ui.current_noise_selected].noise.mPingPongStrength, 0, 4);
+            ImGui::SameLine();
+            ImGui::SliderFloat("FBnd", &view.map.noise[ui.current_noise_selected].noise.mFractalBounding, 0, 4);
+
+            ImGui::SliderFloat("Jitt", &view.map.noise[ui.current_noise_selected].noise.mCellularJitterModifier, 0, 4);
+            ImGui::SameLine();
+            ImGui::SliderFloat("WAmp", &view.map.noise[ui.current_noise_selected].noise.mDomainWarpAmp, 0, 4);
+
+            ImGui::PopItemWidth();
+
+            // TODO add curve selection and editing...
         }
     }
-    //ImGui::EndGroup();
+
+    
+
+    
+
+    
+
+    // Noise UI
+
 
     ImGui::End();
 }
