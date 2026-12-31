@@ -1,5 +1,6 @@
 #include "app.hpp"
 
+#include "app/editor.hpp"
 #include "rlImGui.h"
 #include <raylib.h>
 
@@ -14,10 +15,14 @@ App::App(int width, int height, const char* title)
     SetTargetFPS(60);
 
     rlImGuiSetup(true);
+
+    editor = new Editor();
 }
 
 App::~App()
 {
+    delete editor;
+
     rlImGuiShutdown();
 
     CloseWindow();
@@ -29,7 +34,7 @@ void App::update()
 
     if (_running)
     {
-        editor.update();
+        editor->update();
     }
 }
 

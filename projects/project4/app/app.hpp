@@ -15,7 +15,7 @@ namespace wl
         bool running();
         void update();
 
-        Editor editor;
+        Editor *editor = nullptr;
 
         private:
         bool _running;

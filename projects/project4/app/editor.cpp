@@ -12,11 +12,67 @@ namespace wl {
 Editor::Editor()
 {
     // TODO setup a preview texture for noise editing which changes only during UI changes
+    _init_noise_preview();
 }
 
 Editor::~Editor()
 {
     // TODO Cleanup resources if necessary
+    _del_noise_preview();
+}
+
+void Editor::_del_noise_preview()
+{
+    if (IsImageValid(_noise_preview_image))
+    {
+        UnloadImage(_noise_preview_image);
+    }
+    
+    if (IsTextureValid(_noise_preview_texture))
+    {
+        UnloadTexture(_noise_preview_texture);
+    }
+}
+
+void Editor::_init_noise_preview()
+{
+    // cleanup check first
+    _del_noise_preview();
+
+    _noise_preview_image = GenImageColor(ui.preview_noise_size, ui.preview_noise_size, BLACK);
+    _noise_preview_texture = LoadTextureFromImage(_noise_preview_image);
+}
+
+void Editor::_update_noise_preview()
+{
+    if (!view.map.noise.empty() &&
+        IsImageValid(_noise_preview_image) && 
+        IsTextureValid(_noise_preview_texture))
+    {
+        // size changed since last update?
+        if (_noise_preview_image.width != ui.preview_noise_size)
+        {
+            _init_noise_preview(); // resize preview image
+            // TODO could crash here
+        }
+
+        // I've got the size now draw the image pixel by pixel using the noise return and height
+        //
+
+        for (int x = 0; x < ui.preview_noise_size; x++)
+        {
+            for (int y = 0; y < ui.preview_noise_size; y++)
+            {
+                float noise_value = view.map.noise[ui.current_noise_selected].noise.GetNoise((float)x, (float)y);
+                // normalise it
+                uint8_t h = ((noise_value + 1.0f) / 2.0f * 256.0f);
+                Color color = {h, h, h, 255};
+                ImageDrawPixel(&_noise_preview_image, x, y, color);
+            }
+        }
+
+        UpdateTexture(_noise_preview_texture, _noise_preview_image.data);
+    }
 }
 
 void Editor::update()
@@ -59,18 +115,25 @@ void Editor::_ui_main()
 {
     ImGui::Begin("Main", NULL);
 
-    ImGui::SliderFloat("UI Scale", &ui.scale, 1, 4);
-
-    if (ImGui::SliderInt("FPS", &ui.fps, 0, 200)) {
-        // Handle FPS change
-        SetTargetFPS(ui.fps);
-    }
+    ImGui::PushItemWidth(ui.scale * 50);
     if (ImGui::Checkbox("Active", &ui.active)) {
         // Handle active change
     }
+    ImGui::PopItemWidth();
 
+    ImGui::SameLine();
+    ImGui::PushItemWidth(ui.scale * 100);
+    ImGui::SliderFloat("UI  ", &ui.scale, 1, 4);
+
+    ImGui::SameLine();
+    if (ImGui::SliderInt("FPS ", &ui.fps, 0, 200)) {
+        // Handle FPS change
+        SetTargetFPS(ui.fps);
+    }
+
+    ImGui::PushItemWidth(ui.scale * 300);
     { // camera settings
-        ImGui::Text("Camera settings");
+        ImGui::Text("Camera");
 
         int size_max = fmax(fmax(view.map.size.x, view.map.size.y), view.map.size.z);
 
@@ -79,6 +142,7 @@ void Editor::_ui_main()
         ImGui::SliderFloat3("Up",       &view.camera.up.x,       -1.0f,     1.0f);
     }
 
+    ImGui::PopItemWidth();
     ImGui::End();
 }
 
@@ -256,32 +320,38 @@ void Editor::_ui_map()
             }
 
             ImGui::PopItemWidth();
-            ImGui::PushItemWidth(150 * ui.scale);
+            ImGui::PushItemWidth(140 * ui.scale);
 
-            changed |= ImGui::SliderInt("Seed", &view.map.noise[ui.current_noise_selected].noise.mSeed, 0, 99999999);
+            changed |= ImGui::SliderInt("Seed  ", &view.map.noise[ui.current_noise_selected].noise.mSeed, 0, 99999999);
             ImGui::SameLine();
-            changed |= ImGui::SliderFloat("Freq", &view.map.noise[ui.current_noise_selected].noise.mFrequency, 0.0001, 8);
+            changed |= ImGui::SliderFloat("Freq", &view.map.noise[ui.current_noise_selected].noise.mFrequency, 0.0001, 1);
 
-            changed |= ImGui::SliderInt("Octa", &view.map.noise[ui.current_noise_selected].noise.mOctaves, 1, 16);
+            changed |= ImGui::SliderInt("Octa  ", &view.map.noise[ui.current_noise_selected].noise.mOctaves, 1, 16);
             ImGui::SameLine();
             changed |= ImGui::SliderFloat("Lacu", &view.map.noise[ui.current_noise_selected].noise.mLacunarity, 0.001, 8);
 
-            changed |= ImGui::SliderFloat("Gain", &view.map.noise[ui.current_noise_selected].noise.mGain, 0.0001, 8);
+            changed |= ImGui::SliderFloat("Gain  ", &view.map.noise[ui.current_noise_selected].noise.mGain, 0.0001, 8);
             ImGui::SameLine();
             changed |= ImGui::SliderFloat("WStr", &view.map.noise[ui.current_noise_selected].noise.mWeightedStrength, 0, 4);
 
-            changed |= ImGui::SliderFloat("Ping", &view.map.noise[ui.current_noise_selected].noise.mPingPongStrength, 0, 4);
+            changed |= ImGui::SliderFloat("Ping  ", &view.map.noise[ui.current_noise_selected].noise.mPingPongStrength, 0, 4);
             ImGui::SameLine();
             changed |= ImGui::SliderFloat("FBnd", &view.map.noise[ui.current_noise_selected].noise.mFractalBounding, 0, 4);
 
-            changed |= ImGui::SliderFloat("Jitt", &view.map.noise[ui.current_noise_selected].noise.mCellularJitterModifier, 0, 4);
+            changed |= ImGui::SliderFloat("Jitt  ", &view.map.noise[ui.current_noise_selected].noise.mCellularJitterModifier, 0, 4);
             ImGui::SameLine();
             changed |= ImGui::SliderFloat("WAmp", &view.map.noise[ui.current_noise_selected].noise.mDomainWarpAmp, 0, 4);
 
             ImGui::PopItemWidth();
 
             // At this point changed(bool) will trigger updating the preview texture
-            
+
+            if (changed)
+            {
+                _update_noise_preview();
+            }
+
+            rlImGuiImage(&_noise_preview_texture);
             // TODO add curve selection and editing...
         }
     }
